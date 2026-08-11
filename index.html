@@ -1,0 +1,2443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Huéspedes · Registro v1782989604</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#0f1117;color:#e8eaf0;font-family:'Space Grotesk',sans-serif;min-height:100vh;}
+:root{--bg:#0f1117;--s:#1a1d27;--s2:#22263a;--bd:#2e3350;--ac:#6c63ff;--gr:#38e07b;--ye:#ffd166;--re:#ff4757;--or:#ff9f43;--tx:#e8eaf0;--mu:#7a7f99;}
+#scr-login{display:flex;position:fixed;inset:0;align-items:center;justify-content:center;padding:20px;z-index:9999;background:var(--bg,#0f1117);}
+#scr-load{display:none;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;gap:14px;}
+#scr-app{display:none;}
+.lbox{background:var(--s);border:1px solid var(--bd);border-radius:20px;padding:36px 32px;width:100%;max-width:380px;text-align:center;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-8px);}75%{transform:translateX(8px);}}
+.lbox.shake{animation:shake .4s ease;}
+.ll{font-size:42px;margin-bottom:10px;}
+.lt{font-size:20px;font-weight:700;margin-bottom:4px;}.lt span{color:var(--ac);}
+.ls{font-size:13px;color:var(--mu);margin-bottom:20px;}
+.lf{position:relative;margin-bottom:12px;}
+.lf input{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px 44px 12px 16px;color:var(--tx);font-size:14px;font-family:'Space Grotesk',sans-serif;outline:none;letter-spacing:2px;}
+.lf input:focus{border-color:var(--ac);}
+.lf input::placeholder{letter-spacing:0;}
+.eye{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--mu);cursor:pointer;font-size:16px;}
+.lbtn{width:100%;background:var(--ac);color:#fff;border:none;border-radius:10px;padding:13px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;cursor:pointer;margin-top:4px;}
+.lbtn:hover{background:#5a52d5;}
+.lerr{color:var(--re);font-size:12px;margin-top:10px;min-height:18px;font-weight:500;}
+.lfoot{font-size:11px;color:#3a3f5a;margin-top:20px;}
+.spinner{width:42px;height:42px;border:3px solid var(--bd);border-top-color:var(--ac);border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.load-msg{color:var(--mu);font-size:14px;text-align:center;}
+header{background:var(--s);border-bottom:1px solid var(--bd);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:100;}
+.logo{font-size:16px;font-weight:700;}.logo span{color:var(--ac);}
+.hdr-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.rbadge{font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;}
+.rb-a{background:rgba(108,99,255,.2);color:var(--ac);border:1px solid rgba(108,99,255,.4);}
+.rb-g{background:rgba(56,224,123,.15);color:var(--gr);border:1px solid rgba(56,224,123,.3);}
+.sync{font-size:10px;display:flex;align-items:center;gap:5px;color:var(--mu);}
+.sdot{width:7px;height:7px;border-radius:50%;background:var(--gr);}
+.sdot.saving{background:var(--ye);animation:pu .7s infinite;}
+.sdot.err{background:var(--re);}
+@keyframes pu{0%,100%{opacity:1;}50%{opacity:.2;}}
+main{padding:22px 18px;max-width:1000px;margin:0 auto;}
+.btn{padding:8px 16px;border:none;border-radius:9px;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .2s;}
+.btn-p{background:var(--ac);color:#fff;}.btn-p:hover{background:#5a52d5;}
+.btn-g{background:rgba(56,224,123,.15);color:var(--gr);border:1px solid rgba(56,224,123,.3);}
+.btn-y{background:rgba(255,209,102,.15);color:var(--ye);border:1px solid rgba(255,209,102,.3);}
+.btn-d{background:rgba(255,71,87,.1);color:var(--re);border:1px solid rgba(255,71,87,.2);}
+.btn-s{background:var(--s2);color:var(--mu);border:1px solid var(--bd);}
+.btn-sm{padding:5px 10px;font-size:11px;border-radius:7px;}
+.btn-gh{background:transparent;border:1px solid var(--bd);color:var(--mu);padding:8px 16px;border-radius:9px;font-family:'Space Grotesk',sans-serif;font-size:13px;cursor:pointer;}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px;}
+.stat{background:var(--s);border:1px solid var(--bd);border-radius:12px;padding:13px 15px;text-align:center;}
+.stat .n{font-family:'DM Mono',monospace;font-size:22px;font-weight:500;margin-bottom:2px;}
+.stat .l{font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;}
+.c-ac{color:var(--ac);}.c-gr{color:var(--gr);}.c-ye{color:var(--ye);}.c-mu{color:var(--mu);}
+.apanel{background:linear-gradient(135deg,#1a1f3c,#1f2040);border:1px solid rgba(108,99,255,.3);border-radius:14px;padding:16px 20px;margin-bottom:20px;}
+.apanel h4{font-size:13px;font-weight:700;color:var(--ac);margin-bottom:12px;}
+.aform{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;}
+.fg0{margin-bottom:0;flex:1;min-width:140px;}
+.fg0 label{display:block;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.fg0 input{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px 12px;color:var(--tx);font-family:'Space Grotesk',sans-serif;font-size:13px;outline:none;}
+.fg0 input:focus{border-color:var(--ac);}
+.stay-card{background:var(--s);border:1px solid var(--bd);border-radius:14px;padding:18px 20px;margin-bottom:14px;}
+.stay-card.on{border-color:rgba(56,224,123,.35);}
+.shead{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.sname{font-size:15px;font-weight:700;flex:1;}
+.scode{font-family:'DM Mono',monospace;font-size:12px;background:var(--s2);border:1px solid var(--bd);padding:4px 10px;border-radius:7px;color:var(--ac);}
+.sdates{font-size:11px;color:var(--mu);}
+.sbadge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;}
+.sb-on{background:rgba(56,224,123,.15);color:var(--gr);border:1px solid rgba(56,224,123,.3);}
+.sb-off{background:rgba(122,127,153,.15);color:var(--mu);border:1px solid rgba(122,127,153,.3);}
+.gtable{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:12px;}
+.gtable th{background:var(--s2);color:var(--mu);font-weight:600;padding:7px 10px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.5px;}
+.gtable td{padding:8px 10px;border-bottom:1px solid var(--bd);}
+.gtable tr:last-child td{border-bottom:none;}
+.fact-box{background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin-bottom:12px;}
+.fbt{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.ff{font-size:11px;}.ff strong{display:block;color:var(--mu);font-size:10px;}
+.sacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.guest-welcome{background:linear-gradient(135deg,#1a2f1a,#1f3a2a);border:1px solid rgba(56,224,123,.3);border-radius:14px;padding:24px;margin-bottom:20px;text-align:center;}
+.guest-welcome h3{font-size:18px;font-weight:700;margin-bottom:8px;}
+.guest-welcome p{font-size:13px;color:var(--mu);margin-bottom:16px;}
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:500;align-items:flex-start;justify-content:center;padding:16px;overflow-y:auto;}
+.ov.open{display:flex;}
+.modal{background:var(--s);border:1px solid var(--bd);border-radius:18px;padding:24px;width:100%;max-width:600px;margin:auto;animation:msu .2s ease;}
+.modal-lg{max-width:720px;}
+@keyframes msu{from{transform:translateY(20px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.modal h3{font-size:16px;margin-bottom:6px;}
+.msub{font-size:12px;color:var(--mu);margin-bottom:18px;}
+.fg{margin-bottom:12px;}
+.fg label{display:block;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.fg input,.fg select,.fg textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:9px 12px;color:var(--tx);font-family:'Space Grotesk',sans-serif;font-size:13px;outline:none;transition:border-color .2s;resize:vertical;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--ac);}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.mf{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap;}
+.mdiv{height:1px;background:var(--bd);margin:16px 0;}
+.mslbl{font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;}
+.gfr{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:10px;position:relative;}
+.gfn{font-size:10px;font-weight:700;color:var(--ac);margin-bottom:8px;font-family:'DM Mono',monospace;}
+.rmg{position:absolute;top:10px;right:10px;background:none;border:none;color:var(--re);cursor:pointer;font-size:16px;}
+.step-bar{display:flex;gap:0;margin-bottom:20px;border-radius:10px;overflow:hidden;border:1px solid var(--bd);}
+.step-bar div{flex:1;padding:8px;text-align:center;font-size:11px;font-weight:700;}
+.policy-box{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:14px;max-height:200px;overflow-y:auto;font-size:11px;color:var(--mu);line-height:1.7;margin-bottom:14px;}
+.policy-box h4{color:var(--tx);font-size:12px;margin-bottom:6px;}
+.policy-box p{margin-bottom:8px;}
+.arow{display:flex;align-items:flex-start;gap:10px;background:rgba(108,99,255,.08);border:1px solid rgba(108,99,255,.2);border-radius:10px;padding:12px;margin-bottom:14px;}
+.arow input[type=checkbox]{width:18px;height:18px;margin-top:2px;cursor:pointer;accent-color:var(--ac);}
+.arow label{font-size:12px;line-height:1.5;cursor:pointer;}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--s);border:1px solid var(--bd);border-radius:11px;padding:12px 17px;font-size:13px;font-weight:500;z-index:9999;transform:translateY(80px);opacity:0;transition:all .28s;max-width:300px;}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.ok{border-color:var(--gr);}.toast.warn{border-color:var(--ye);}.toast.err{border-color:var(--re);}
+.empty{text-align:center;padding:40px 20px;color:var(--mu);}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr;}.r2{grid-template-columns:1fr;}.r3{grid-template-columns:1fr;}.aform{flex-direction:column;}}
+</style>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script>
+  (function(){
+    var _cfg={apiKey:"AIzaSyDnciWUp7T2grbtOVp7gvdlBUA8i2LiplI",authDomain:"casabecas-8afea.firebaseapp.com",databaseURL:"https://casabecas-8afea-default-rtdb.firebaseio.com",projectId:"casabecas-8afea"};
+    window._fbCfg=_cfg;
+    if(!firebase.apps.length) firebase.initializeApp(_cfg);
+    window._fbAuth = firebase.auth();
+    window._ROLES  = {'s51EqDX0m9hWmo9C4Hy00dFqD0C3':'admin','pNOVupR7DzPdEmQl9cOPN3JzJdH3':'oper','lpsFxToZknU657fQavoR9nH9UD53':'guest'};
+    window.fbFetch = function(url,opts,cb){
+      var u=window._fbAuth.currentUser;
+      function go(tok){
+        var sep=url.indexOf('?')>=0?'&':'?';
+        var u2=tok?url+sep+'auth='+tok:url;
+        fetch(u2,opts||{}).then(function(r){
+          if(!r.ok)throw new Error('HTTP '+r.status);
+          return r.json();
+        }).then(function(d){cb(null,d);}).catch(function(e){cb(e,null);});
+      }
+      if(u){u.getIdToken(false).then(go).catch(function(){go(null);});}
+      else{go(null);}
+    };
+  })();
+  </script>
+</head>
+<body>
+
+<!-- LOGIN -->
+<!-- LOADING -->
+<div id="scr-load">
+  <div class="spinner"></div>
+  <div class="load-msg" id="load-msg">Conectando...</div>
+</div>
+
+<!-- APP -->
+<div id="scr-app">
+  <header id="header">
+    <div class="logo">🏠 <span>Huéspedes</span> · Registro</div>
+    <div class="hdr-r">
+      <div class="sync"><div class="sdot" id="sdot"></div><span id="stxt">OK</span></div>
+      <span id="rbadge" class="rbadge rb-a" style="display:none"></span>
+      <button id="btn-manual" class="btn btn-sm btn-p" style="display:none">✍️ Ingreso manual</button>
+      <button id="btn-detail" class="btn btn-sm btn-g" style="display:none">👁 Ver estadías</button>
+      <button id="btn-hist" class="btn btn-sm btn-s" style="display:none">📋 Historial</button>
+      <button id="btn-dl" class="btn btn-sm" style="display:none;background:var(--gr);color:#000">📊 Descargar</button>
+      <button id="btn-audit" class="btn btn-sm" style="display:none;background:var(--s2);border:1px solid var(--bd);color:var(--mu)" onclick="openHist()">📊 Auditoría</button>
+      <button id="btn-logout" class="btn btn-sm btn-s">Salir</button>
+    </div>
+  </header>
+  <main>
+    <div id="apanel" class="apanel" style="display:none">
+      <h4>🔑 Crear nueva estadía</h4>
+      <div class="aform">
+        <div class="fg0"><label>Nombre de la estadía</label><input id="s-lbl" placeholder="Familia García · Dic 2025"></div>
+        <div class="fg0" style="min-width:110px;flex:0"><label>Entrada</label><input type="date" id="s-in"></div>
+        <div class="fg0" style="min-width:110px;flex:0"><label>Salida</label><input type="date" id="s-out"></div>
+        <div class="fg0" style="min-width:80px;flex:0"><label>Máx huésp.</label><input type="number" id="s-max" placeholder="∞" min="1"></div>
+        <div class="fg0" style="min-width:160px">
+          <label>Clave para el huésped</label>
+          <div style="display:flex;gap:6px">
+            <input id="s-code" placeholder="Ej: Sol2025" style="font-family:'DM Mono',monospace;flex:1">
+            <button class="btn btn-sm btn-g" id="btn-gen">🎲</button>
+          </div>
+        </div>
+        <button class="btn btn-p" id="btn-create">✅ Crear</button>
+      </div>
+    </div>
+    <div id="stats" class="stats" style="display:none">
+      <div class="stat"><div class="n c-ac" id="st-t">0</div><div class="l">Estadías</div></div>
+      <div class="stat"><div class="n c-gr" id="st-a">0</div><div class="l">Activas</div></div>
+      <div class="stat"><div class="n c-ye" id="st-g">0</div><div class="l">Huéspedes</div></div>
+      <div class="stat"><div class="n c-mu" id="st-h">0</div><div class="l">Registros</div></div>
+    </div>
+    <div id="sc"></div>
+    <div id="guest-welcome" class="guest-welcome" style="display:none">
+      <h3>🏠 Bienvenido a tu alojamiento</h3>
+      <p>Por favor completa el registro de todos los huéspedes de tu grupo.</p>
+      <button class="btn btn-p" id="btn-guest-reg">✍️ Registrar mis datos</button>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL REGISTRO HUÉSPED (3 pasos) -->
+<div class="ov" id="ov-reg">
+<div class="modal">
+  <div class="step-bar">
+    <div id="si1" style="background:var(--ac);color:#fff">1. Huéspedes</div>
+    <div id="si2" style="background:var(--s2);color:var(--mu)">2. Facturación</div>
+    <div id="si3" style="background:var(--s2);color:var(--mu)">3. Política</div>
+  </div>
+  <div id="step-1">
+    <h3>👥 Datos de los huéspedes</h3>
+    <p class="msub" id="step1-sub">Ingresa los datos de todos los que se alojarán.</p>
+    <div id="gfc"></div>
+    <button class="btn btn-sm btn-g" id="btn-addg" style="margin-bottom:16px">+ Agregar huésped</button>
+    <div class="mf">
+      <button class="btn-gh" id="btn-cancel-reg">Cancelar</button>
+      <button class="btn btn-p" id="btn-next1">Siguiente →</button>
+    </div>
+  </div>
+  <div id="step-2" style="display:none">
+    <h3>🧾 Datos de facturación</h3>
+    <p class="msub">Selecciona a quién facturar y completa los datos.</p>
+    <div class="fg"><label>Facturar a nombre de</label><select id="fq"></select></div>
+    <div class="r2">
+      <div class="fg"><label>Dirección</label><input id="f-dir" placeholder="Calle, número, sector..."></div>
+      <div class="fg"><label>RUC / Cédula</label><input id="f-ruc" placeholder="1234567890"></div>
+    </div>
+    <div class="r2">
+      <div class="fg"><label>Teléfono</label><input id="f-tel" placeholder="+593 99 999 9999"></div>
+      <div class="fg"><label>Correo</label><input id="f-email" type="email" placeholder="correo@ejemplo.com"></div>
+    </div>
+    <div class="mf">
+      <button class="btn-gh" id="btn-back2">← Volver</button>
+      <button class="btn btn-p" id="btn-next2">Siguiente →</button>
+    </div>
+  </div>
+  <div id="step-3" style="display:none">
+    <h3>📋 Política de protección de datos</h3>
+    <p class="msub">Lee y acepta para completar el registro.</p>
+    <div class="policy-box">
+      <h4>POLÍTICA DE PROTECCIÓN DE DATOS PERSONALES</h4>
+      <p><strong>Ley Orgánica de Protección de Datos Personales (LOPDP) — Ecuador, R.O. N.° 459, 26 mayo 2021.</strong></p>
+      <p><strong>1. RESPONSABLE:</strong> El propietario del alojamiento trata sus datos como Responsable del Tratamiento.</p>
+      <p><strong>2. DATOS:</strong> Nombres, cédula/pasaporte, edad, sexo, teléfono, correo, dirección y datos de facturación.</p>
+      <p><strong>3. FINALIDAD:</strong> Cumplimiento legal ante Ministerio de Turismo y SRI; registro Art. 172 Reglamento Ley de Turismo; emisión de comprobantes y gestión administrativa.</p>
+      <p><strong>4. BASE LEGAL (Art. 9 LOPDP):</strong> Obligación legal, ejecución del contrato y consentimiento expreso.</p>
+      <p><strong>5. CONSERVACIÓN:</strong> Mínimo cinco (5) años según normativa de turismo.</p>
+      <p><strong>6. DESTINATARIOS:</strong> Autoridades de control (Ministerio de Turismo, Policía, SRI) cuando la ley lo requiera.</p>
+      <p><strong>7. DERECHOS (Art. 10 LOPDP):</strong> Acceder, rectificar, eliminar, oponerse y portar sus datos.</p>
+      <p><strong>8. CONSENTIMIENTO:</strong> Al aceptar, autoriza voluntariamente el tratamiento de sus datos y confirma que son verídicos.</p>
+    </div>
+    <div class="arow">
+      <input type="checkbox" id="acb">
+      <label for="acb">He leído y acepto la <strong>Política de Protección de Datos</strong> conforme a la LOPDP del Ecuador. Confirmo que los datos son verídicos.</label>
+    </div>
+    <div class="mf">
+      <button class="btn-gh" id="btn-back3">← Volver</button>
+      <button class="btn btn-p" id="btn-submit" disabled style="opacity:.4">✅ Confirmar y guardar</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL: VER/EDITAR ESTADÍA -->
+<div class="ov" id="ov-detail">
+<div class="modal modal-lg">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;flex-wrap:wrap;gap:8px">
+    <h3 id="det-title">Detalle</h3>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn btn-g btn-sm" id="det-btn-addg">+ Huésped</button>
+      <button class="btn btn-sm" id="det-btn-xl" style="background:var(--gr);color:#000">📊 Excel reserva</button>
+    </div>
+  </div>
+  <p style="font-size:12px;color:var(--mu);margin-bottom:14px" id="det-sub">—</p>
+  <div id="det-guests"></div>
+  <div id="det-new-form" style="display:none;background:var(--bg);border:2px solid var(--ac);border-radius:12px;padding:14px;margin-bottom:14px">
+    <div style="font-size:11px;font-weight:700;color:var(--ac);margin-bottom:10px">+ NUEVO HUÉSPED</div>
+    <div class="r2">
+      <div class="fg"><label>Nombres</label><input id="ng-nom" placeholder="Nombres"></div>
+      <div class="fg"><label>Apellidos</label><input id="ng-ape" placeholder="Apellidos"></div>
+    </div>
+    <div class="r3">
+      <div class="fg"><label>Cédula / Pasaporte</label><input id="ng-ced" placeholder="1234567890"></div>
+      <div class="fg"><label>Edad</label><input type="number" id="ng-edad" placeholder="30"></div>
+      <div class="fg"><label>Sexo</label><select id="ng-sex"><option value="">—</option><option>Masculino</option><option>Femenino</option><option>Otro</option></select></div>
+    </div>
+    <div class="fg"><label>Observaciones</label><input id="ng-obs" placeholder="Opcional..."></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn-gh" id="ng-cancel">Cancelar</button>
+      <button class="btn btn-p" id="ng-save">✅ Agregar</button>
+    </div>
+  </div>
+  <div class="mdiv"></div>
+  <div class="mslbl">Facturación</div>
+  <div id="det-fact-view" style="font-size:12px;color:var(--mu);margin-bottom:10px"></div>
+  <div id="det-edit-fact" style="background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:10px">
+    <div style="font-size:11px;font-weight:700;color:var(--mu);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">Editar facturación</div>
+    <div class="fg"><label>Seleccionar huésped (opcional)</label><select id="det-fq" onchange="fillDetFact()"></select></div>
+    <div class="r2">
+      <div class="fg"><label>Facturar a nombre de *</label><input id="det-fnombre" placeholder="Nombre completo o razón social"></div>
+      <div class="fg"><label>RUC / Cédula</label><input id="det-ruc"></div>
+    </div>
+    <div class="r2">
+      <div class="fg"><label>Dirección</label><input id="det-dir"></div>
+      <div class="fg"><label>Teléfono</label><input id="det-tel"></div>
+    </div>
+    <div class="fg"><label>Correo</label><input id="det-email" type="email"></div>
+    <button class="btn btn-p btn-sm" id="det-save-fact" style="margin-top:4px">💾 Guardar facturación</button>
+  </div>
+  <div class="mf">
+    <button class="btn-gh" id="det-close">Cerrar</button>
+  </div>
+</div>
+</div>
+
+<!-- MODAL: INGRESO MANUAL -->
+<div class="ov" id="ov-manual">
+<div class="modal">
+  <div class="step-bar">
+    <div id="mi1" style="background:var(--ac);color:#fff">1. Huéspedes</div>
+    <div id="mi2" style="background:var(--s2);color:var(--mu)">2. Facturación</div>
+    <div id="mi3" style="background:var(--s2);color:var(--mu)">3. Confirmar</div>
+  </div>
+  <div id="man-step-1">
+    <h3>✍️ Ingreso manual</h3>
+    <p class="msub">Selecciona la estadía e ingresa los huéspedes.</p>
+    <div class="fg"><label>Estadía</label><select id="man-stay-sel"><option value="">Selecciona...</option></select></div>
+    <div class="mslbl">Huéspedes</div>
+    <div id="man-gfc"></div>
+    <button class="btn btn-sm btn-g" id="man-addg" style="margin-bottom:16px">+ Agregar huésped</button>
+    <div class="mf">
+      <button class="btn-gh" id="man-cancel">Cancelar</button>
+      <button class="btn btn-p" id="man-next1">Siguiente →</button>
+    </div>
+  </div>
+  <div id="man-step-2" style="display:none">
+    <h3>🧾 Facturación</h3>
+    <p class="msub">Completa los datos de facturación.</p>
+    <div class="fg"><label>Facturar a</label><select id="man-fq"></select></div>
+    <div class="r2">
+      <div class="fg"><label>Dirección</label><input id="man-dir" placeholder="Dirección..."></div>
+      <div class="fg"><label>RUC / Cédula</label><input id="man-ruc" placeholder="1234567890"></div>
+    </div>
+    <div class="r2">
+      <div class="fg"><label>Teléfono</label><input id="man-tel" placeholder="+593..."></div>
+      <div class="fg"><label>Correo</label><input id="man-email" type="email" placeholder="correo@..."></div>
+    </div>
+    <div class="mf">
+      <button class="btn-gh" id="man-back2">← Volver</button>
+      <button class="btn btn-p" id="man-next2">Siguiente →</button>
+    </div>
+  </div>
+  <div id="man-step-3" style="display:none">
+    <h3>✅ Confirmar</h3>
+    <p class="msub">Revisa el resumen antes de guardar.</p>
+    <div id="man-summary" style="background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:14px;font-size:12px;max-height:260px;overflow-y:auto;margin-bottom:16px"></div>
+    <div class="mf">
+      <button class="btn-gh" id="man-back3">← Volver</button>
+      <button class="btn btn-p" id="man-save">💾 Guardar registro</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL: HISTORIAL -->
+<div class="ov" id="ov-hist">
+<div class="modal modal-lg">
+  <h3 style="margin-bottom:4px">📋 Historial</h3>
+  <p style="font-size:12px;color:var(--mu);margin-bottom:12px">Registro completo para revisiones legales</p>
+  <div style="max-height:460px;overflow-y:auto;display:flex;flex-direction:column;gap:8px" id="hlist"></div>
+  <div class="mf"><button class="btn-gh" id="hist-close">Cerrar</button></div>
+</div>
+</div>
+
+<!-- MODAL: DESCARGAR -->
+<div class="ov" id="ov-dl">
+<div class="modal" style="max-width:400px">
+  <h3 style="margin-bottom:6px">📊 Descargar Excel</h3>
+  <p class="msub">Elige cómo descargar el listado de huéspedes.</p>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <button class="btn btn-p" id="dl-all" style="justify-content:center;padding:12px">📊 Todos los huéspedes</button>
+    <div style="display:flex;gap:8px;align-items:flex-end">
+      <div class="fg" style="flex:1;margin:0"><label>Por mes</label>
+        <select id="dl-mes">
+          <option value="">Mes...</option>
+          <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
+          <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
+          <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
+          <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
+        </select>
+      </div>
+      <div class="fg" style="min-width:80px;margin:0"><label>Año</label><input type="number" id="dl-anio" placeholder="2025" min="2020" max="2099"></div>
+      <button class="btn btn-p" id="dl-mes-btn">📅</button>
+    </div>
+    <div style="display:flex;gap:8px;align-items:flex-end">
+      <div class="fg" style="flex:1;margin:0"><label>Por año completo</label><input type="number" id="dl-anio2" placeholder="2025" min="2020" max="2099"></div>
+      <button class="btn btn-p" id="dl-anio-btn">📅</button>
+    </div>
+  </div>
+  <div class="mf"><button class="btn-gh" id="dl-close">Cerrar</button></div>
+</div>
+</div>
+
+<!-- MODAL: CLAVE / LINK -->
+<div class="ov" id="ov-code">
+<div class="modal" style="max-width:400px;text-align:center">
+  <div style="font-size:48px;margin-bottom:12px">🔑</div>
+  <h3 style="margin-bottom:8px">Estadía creada</h3>
+  <p style="font-size:13px;color:var(--mu);margin-bottom:16px">Envía este link al huésped:</p>
+  <div style="font-family:'DM Mono',monospace;font-size:22px;font-weight:700;color:var(--gr);background:var(--bg);border:2px solid var(--gr);border-radius:10px;padding:12px;display:inline-block;letter-spacing:2px;margin-bottom:14px" id="code-show">—</div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:6px">
+    <input id="guest-link" readonly style="width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;color:var(--ac);font-size:10px;font-family:monospace;outline:none">
+  </div>
+  <div style="text-align:left;margin-bottom:6px">
+    <label style="display:block;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Correo de acceso</label>
+    <div style="display:flex;gap:6px">
+      <input id="guest-email-show" readonly style="flex:1;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;color:var(--tx);font-size:12px;font-family:monospace;outline:none">
+      <button class="btn btn-s btn-sm" id="btn-copy-email" style="justify-content:center">📋 Copiar</button>
+    </div>
+  </div>
+  <div style="text-align:left;margin-bottom:14px">
+    <label style="display:block;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Contraseña</label>
+    <div style="display:flex;gap:6px">
+      <input id="guest-pass-show" readonly style="flex:1;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;color:var(--tx);font-size:12px;font-family:monospace;outline:none">
+      <button class="btn btn-s btn-sm" id="btn-copy-pass" style="justify-content:center">📋 Copiar</button>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+    <button class="btn" id="btn-wa-link" style="background:#25D366;color:#fff;justify-content:center">💬 Enviar por WhatsApp</button>
+    <button class="btn btn-p" id="btn-email-link" style="justify-content:center">✉️ Enviar por correo</button>
+    <button class="btn btn-s btn-sm" id="btn-copy-link" style="justify-content:center">🔗 Copiar link</button>
+  </div>
+  <button class="btn-gh" id="code-close" style="width:100%">Cerrar</button>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="scr-login">
+  <div class="lbox" id="lbox">
+    <div class="ll">🏠</div>
+    <div class="lt"><span>CasaBecas · Huéspedes</span></div>
+    <div class="ls">Ingresa con tu correo y contraseña</div>
+    <div class="lf" style="margin-bottom:8px">
+      <input type="email" id="auth-email" placeholder="Correo electrónico" autocomplete="email" style="width:100%" onkeydown="if(event.key==='Enter')document.getElementById('auth-pass').focus()">
+    </div>
+    <div class="lf">
+      <input type="password" id="auth-pass" placeholder="Contraseña" autocomplete="current-password" onkeydown="if(event.key==='Enter')doAuthLogin()">
+      <button class="eye" onclick="var i=document.getElementById('auth-pass');i.type=i.type==='password'?'text':'password'">👁️</button>
+    </div>
+    <button class="lbtn" onclick="doAuthLogin()">🔐 Ingresar</button>
+    <div class="lerr" id="lerr"></div>
+    <div class="lfoot">CasaHub · Sistema privado</div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="scr-load">
+  <div class="spinner"></div>
+  <div class="load-msg" id="load-msg">Conectando...</div>
+</div>
+
+<!-- APP -->
+<div id="scr-app">
+  <header id="header">
+    <div class="logo">🏠 <span>Huéspedes</span> · Registro</div>
+    <div class="hdr-r">
+      <div class="sync"><div class="sdot" id="sdot"></div><span id="stxt">OK</span></div>
+      <span id="rbadge" class="rbadge rb-a" style="display:none"></span>
+      <button id="btn-manual" class="btn btn-sm btn-p" style="display:none">✍️ Ingreso manual</button>
+      <button id="btn-detail" class="btn btn-sm btn-g" style="display:none">👁 Ver estadías</button>
+      <button id="btn-hist" class="btn btn-sm btn-s" style="display:none">📋 Historial</button>
+      <button id="btn-dl" class="btn btn-sm" style="display:none;background:var(--gr);color:#000">📊 Descargar</button>
+      <button id="btn-audit" class="btn btn-sm" style="display:none;background:var(--s2);border:1px solid var(--bd);color:var(--mu)" onclick="openHist()">📊 Auditoría</button>
+      <button id="btn-logout" class="btn btn-sm btn-s">Salir</button>
+    </div>
+  </header>
+  <main>
+    <div id="apanel" class="apanel" style="display:none">
+      <h4>🔑 Crear nueva estadía</h4>
+      <div class="aform">
+        <div class="fg0"><label>Nombre de la estadía</label><input id="s-lbl" placeholder="Familia García · Dic 2025"></div>
+        <div class="fg0" style="min-width:110px;flex:0"><label>Entrada</label><input type="date" id="s-in"></div>
+        <div class="fg0" style="min-width:110px;flex:0"><label>Salida</label><input type="date" id="s-out"></div>
+        <div class="fg0" style="min-width:80px;flex:0"><label>Máx huésp.</label><input type="number" id="s-max" placeholder="∞" min="1"></div>
+        <div class="fg0" style="min-width:160px">
+          <label>Clave para el huésped</label>
+          <div style="display:flex;gap:6px">
+            <input id="s-code" placeholder="Ej: Sol2025" style="font-family:'DM Mono',monospace;flex:1">
+            <button class="btn btn-sm btn-g" id="btn-gen">🎲</button>
+          </div>
+        </div>
+        <button class="btn btn-p" id="btn-create">✅ Crear</button>
+      </div>
+    </div>
+    <div id="stats" class="stats" style="display:none">
+      <div class="stat"><div class="n c-ac" id="st-t">0</div><div class="l">Estadías</div></div>
+      <div class="stat"><div class="n c-gr" id="st-a">0</div><div class="l">Activas</div></div>
+      <div class="stat"><div class="n c-ye" id="st-g">0</div><div class="l">Huéspedes</div></div>
+      <div class="stat"><div class="n c-mu" id="st-h">0</div><div class="l">Registros</div></div>
+    </div>
+    <div id="sc"></div>
+    <div id="guest-welcome" class="guest-welcome" style="display:none">
+      <h3>🏠 Bienvenido a tu alojamiento</h3>
+      <p>Por favor completa el registro de todos los huéspedes de tu grupo.</p>
+      <button class="btn btn-p" id="btn-guest-reg">✍️ Registrar mis datos</button>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL REGISTRO HUÉSPED (3 pasos) -->
+<div class="ov" id="ov-reg">
+<div class="modal">
+  <div class="step-bar">
+    <div id="si1" style="background:var(--ac);color:#fff">1. Huéspedes</div>
+    <div id="si2" style="background:var(--s2);color:var(--mu)">2. Facturación</div>
+    <div id="si3" style="background:var(--s2);color:var(--mu)">3. Política</div>
+  </div>
+  <div id="step-1">
+    <h3>👥 Datos de los huéspedes</h3>
+    <p class="msub" id="step1-sub">Ingresa los datos de todos los que se alojarán.</p>
+    <div id="gfc"></div>
+    <button class="btn btn-sm btn-g" id="btn-addg" style="margin-bottom:16px">+ Agregar huésped</button>
+    <div class="mf">
+      <button class="btn-gh" id="btn-cancel-reg">Cancelar</button>
+      <button class="btn btn-p" id="btn-next1">Siguiente →</button>
+    </div>
+  </div>
+  <div id="step-2" style="display:none">
+    <h3>🧾 Datos de facturación</h3>
+    <p class="msub">Selecciona a quién facturar y completa los datos.</p>
+    <div class="fg"><label>Facturar a nombre de</label><select id="fq"></select></div>
+    <div class="r2">
+      <div class="fg"><label>Dirección</label><input id="f-dir" placeholder="Calle, número, sector..."></div>
+      <div class="fg"><label>RUC / Cédula</label><input id="f-ruc" placeholder="1234567890"></div>
+    </div>
+    <div class="r2">
+      <div class="fg"><label>Teléfono</label><input id="f-tel" placeholder="+593 99 999 9999"></div>
+      <div class="fg"><label>Correo</label><input id="f-email" type="email" placeholder="correo@ejemplo.com"></div>
+    </div>
+    <div class="mf">
+      <button class="btn-gh" id="btn-back2">← Volver</button>
+      <button class="btn btn-p" id="btn-next2">Siguiente →</button>
+    </div>
+  </div>
+  <div id="step-3" style="display:none">
+    <h3>📋 Política de protección de datos</h3>
+    <p class="msub">Lee y acepta para completar el registro.</p>
+    <div class="policy-box">
+      <h4>POLÍTICA DE PROTECCIÓN DE DATOS PERSONALES</h4>
+      <p><strong>Ley Orgánica de Protección de Datos Personales (LOPDP) — Ecuador, R.O. N.° 459, 26 mayo 2021.</strong></p>
+      <p><strong>1. RESPONSABLE:</strong> El propietario del alojamiento trata sus datos como Responsable del Tratamiento.</p>
+      <p><strong>2. DATOS:</strong> Nombres, cédula/pasaporte, edad, sexo, teléfono, correo, dirección y datos de facturación.</p>
+      <p><strong>3. FINALIDAD:</strong> Cumplimiento legal ante Ministerio de Turismo y SRI; registro Art. 172 Reglamento Ley de Turismo; emisión de comprobantes y gestión administrativa.</p>
+      <p><strong>4. BASE LEGAL (Art. 9 LOPDP):</strong> Obligación legal, ejecución del contrato y consentimiento expreso.</p>
+      <p><strong>5. CONSERVACIÓN:</strong> Mínimo cinco (5) años según normativa de turismo.</p>
+      <p><strong>6. DESTINATARIOS:</strong> Autoridades de control (Ministerio de Turismo, Policía, SRI) cuando la ley lo requiera.</p>
+      <p><strong>7. DERECHOS (Art. 10 LOPDP):</strong> Acceder, rectificar, eliminar, oponerse y portar sus datos.</p>
+      <p><strong>8. CONSENTIMIENTO:</strong> Al aceptar, autoriza voluntariamente el tratamiento de sus datos y confirma que son verídicos.</p>
+    </div>
+    <div class="arow">
+      <input type="checkbox" id="acb">
+      <label for="acb">He leído y acepto la <strong>Política de Protección de Datos</strong> conforme a la LOPDP del Ecuador. Confirmo que los datos son verídicos.</label>
+    </div>
+    <div class="mf">
+      <button class="btn-gh" id="btn-back3">← Volver</button>
+      <button class="btn btn-p" id="btn-submit" disabled style="opacity:.4">✅ Confirmar y guardar</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL: VER/EDITAR ESTADÍA -->
+<div class="ov" id="ov-detail">
+<div class="modal modal-lg">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;flex-wrap:wrap;gap:8px">
+    <h3 id="det-title">Detalle</h3>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      <button class="btn btn-g btn-sm" id="det-btn-addg">+ Huésped</button>
+      <button class="btn btn-sm" id="det-btn-xl" style="background:var(--gr);color:#000">📊 Excel reserva</button>
+    </div>
+  </div>
+  <p style="font-size:12px;color:var(--mu);margin-bottom:14px" id="det-sub">—</p>
+  <div id="det-guests"></div>
+  <div id="det-new-form" style="display:none;background:var(--bg);border:2px solid var(--ac);border-radius:12px;padding:14px;margin-bottom:14px">
+    <div style="font-size:11px;font-weight:700;color:var(--ac);margin-bottom:10px">+ NUEVO HUÉSPED</div>
+    <div class="r2">
+      <div class="fg"><label>Nombres</label><input id="ng-nom" placeholder="Nombres"></div>
+      <div class="fg"><label>Apellidos</label><input id="ng-ape" placeholder="Apellidos"></div>
+    </div>
+    <div class="r3">
+      <div class="fg"><label>Cédula / Pasaporte</label><input id="ng-ced" placeholder="1234567890"></div>
+      <div class="fg"><label>Edad</label><input type="number" id="ng-edad" placeholder="30"></div>
+      <div class="fg"><label>Sexo</label><select id="ng-sex"><option value="">—</option><option>Masculino</option><option>Femenino</option><option>Otro</option></select></div>
+    </div>
+    <div class="fg"><label>Observaciones</label><input id="ng-obs" placeholder="Opcional..."></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn-gh" id="ng-cancel">Cancelar</button>
+      <button class="btn btn-p" id="ng-save">✅ Agregar</button>
+    </div>
+  </div>
+  <div class="mdiv"></div>
+  <div class="mslbl">Facturación</div>
+  <div id="det-fact-view" style="font-size:12px;color:var(--mu);margin-bottom:10px"></div>
+  <div id="det-edit-fact" style="background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:10px">
+    <div style="font-size:11px;font-weight:700;color:var(--mu);margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px">Editar facturación</div>
+    <div class="r2">
+      <div class="fg"><label>Facturar a</label><select id="det-fq"></select></div>
+      <div class="fg"><label>RUC / Cédula</label><input id="det-ruc"></div>
+    </div>
+    <div class="r2">
+      <div class="fg"><label>Dirección</label><input id="det-dir"></div>
+      <div class="fg"><label>Teléfono</label><input id="det-tel"></div>
+    </div>
+    <div class="fg"><label>Correo</label><input id="det-email" type="email"></div>
+    <button class="btn btn-p btn-sm" id="det-save-fact" style="margin-top:4px">💾 Guardar facturación</button>
+  </div>
+  <div class="mf">
+    <button class="btn-gh" id="det-close">Cerrar</button>
+  </div>
+</div>
+</div>
+
+<!-- MODAL: INGRESO MANUAL -->
+<div class="ov" id="ov-manual">
+<div class="modal">
+  <div class="step-bar">
+    <div id="mi1" style="background:var(--ac);color:#fff">1. Huéspedes</div>
+    <div id="mi2" style="background:var(--s2);color:var(--mu)">2. Facturación</div>
+    <div id="mi3" style="background:var(--s2);color:var(--mu)">3. Confirmar</div>
+  </div>
+  <div id="man-step-1">
+    <h3>✍️ Ingreso manual</h3>
+    <p class="msub">Selecciona la estadía e ingresa los huéspedes.</p>
+    <div class="fg"><label>Estadía</label><select id="man-stay-sel"><option value="">Selecciona...</option></select></div>
+    <div class="mslbl">Huéspedes</div>
+    <div id="man-gfc"></div>
+    <button class="btn btn-sm btn-g" id="man-addg" style="margin-bottom:16px">+ Agregar huésped</button>
+    <div class="mf">
+      <button class="btn-gh" id="man-cancel">Cancelar</button>
+      <button class="btn btn-p" id="man-next1">Siguiente →</button>
+    </div>
+  </div>
+  <div id="man-step-2" style="display:none">
+    <h3>🧾 Facturación</h3>
+    <p class="msub">Completa los datos de facturación.</p>
+    <div class="fg"><label>Facturar a</label><select id="man-fq"></select></div>
+    <div class="r2">
+      <div class="fg"><label>Dirección</label><input id="man-dir" placeholder="Dirección..."></div>
+      <div class="fg"><label>RUC / Cédula</label><input id="man-ruc" placeholder="1234567890"></div>
+    </div>
+    <div class="r2">
+      <div class="fg"><label>Teléfono</label><input id="man-tel" placeholder="+593..."></div>
+      <div class="fg"><label>Correo</label><input id="man-email" type="email" placeholder="correo@..."></div>
+    </div>
+    <div class="mf">
+      <button class="btn-gh" id="man-back2">← Volver</button>
+      <button class="btn btn-p" id="man-next2">Siguiente →</button>
+    </div>
+  </div>
+  <div id="man-step-3" style="display:none">
+    <h3>✅ Confirmar</h3>
+    <p class="msub">Revisa el resumen antes de guardar.</p>
+    <div id="man-summary" style="background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:14px;font-size:12px;max-height:260px;overflow-y:auto;margin-bottom:16px"></div>
+    <div class="mf">
+      <button class="btn-gh" id="man-back3">← Volver</button>
+      <button class="btn btn-p" id="man-save">💾 Guardar registro</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODAL: HISTORIAL -->
+<div class="ov" id="ov-hist">
+<div class="modal modal-lg">
+  <h3 style="margin-bottom:4px">📋 Historial</h3>
+  <p style="font-size:12px;color:var(--mu);margin-bottom:12px">Registro completo para revisiones legales</p>
+  <div style="max-height:460px;overflow-y:auto;display:flex;flex-direction:column;gap:8px" id="hlist"></div>
+  <div class="mf"><button class="btn-gh" id="hist-close">Cerrar</button></div>
+</div>
+</div>
+
+<!-- MODAL: DESCARGAR -->
+<div class="ov" id="ov-dl">
+<div class="modal" style="max-width:400px">
+  <h3 style="margin-bottom:6px">📊 Descargar Excel</h3>
+  <p class="msub">Elige cómo descargar el listado de huéspedes.</p>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <button class="btn btn-p" id="dl-all" style="justify-content:center;padding:12px">📊 Todos los huéspedes</button>
+    <div style="display:flex;gap:8px;align-items:flex-end">
+      <div class="fg" style="flex:1;margin:0"><label>Por mes</label>
+        <select id="dl-mes">
+          <option value="">Mes...</option>
+          <option value="1">Enero</option><option value="2">Febrero</option><option value="3">Marzo</option>
+          <option value="4">Abril</option><option value="5">Mayo</option><option value="6">Junio</option>
+          <option value="7">Julio</option><option value="8">Agosto</option><option value="9">Septiembre</option>
+          <option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option>
+        </select>
+      </div>
+      <div class="fg" style="min-width:80px;margin:0"><label>Año</label><input type="number" id="dl-anio" placeholder="2025" min="2020" max="2099"></div>
+      <button class="btn btn-p" id="dl-mes-btn">📅</button>
+    </div>
+    <div style="display:flex;gap:8px;align-items:flex-end">
+      <div class="fg" style="flex:1;margin:0"><label>Por año completo</label><input type="number" id="dl-anio2" placeholder="2025" min="2020" max="2099"></div>
+      <button class="btn btn-p" id="dl-anio-btn">📅</button>
+    </div>
+  </div>
+  <div class="mf"><button class="btn-gh" id="dl-close">Cerrar</button></div>
+</div>
+</div>
+
+<!-- MODAL: CLAVE / LINK -->
+<div class="ov" id="ov-code">
+<div class="modal" style="max-width:400px;text-align:center">
+  <div style="font-size:48px;margin-bottom:12px">🔑</div>
+  <h3 style="margin-bottom:8px">Estadía creada</h3>
+  <p style="font-size:13px;color:var(--mu);margin-bottom:16px">Envía este link al huésped:</p>
+  <div style="font-family:'DM Mono',monospace;font-size:22px;font-weight:700;color:var(--gr);background:var(--bg);border:2px solid var(--gr);border-radius:10px;padding:12px;display:inline-block;letter-spacing:2px;margin-bottom:14px" id="code-show">—</div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:6px">
+    <input id="guest-link" readonly style="width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;color:var(--ac);font-size:10px;font-family:monospace;outline:none">
+  </div>
+  <div style="text-align:left;margin-bottom:6px">
+    <label style="display:block;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Correo de acceso</label>
+    <div style="display:flex;gap:6px">
+      <input id="guest-email-show" readonly style="flex:1;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;color:var(--tx);font-size:12px;font-family:monospace;outline:none">
+      <button class="btn btn-s btn-sm" id="btn-copy-email" style="justify-content:center">📋 Copiar</button>
+    </div>
+  </div>
+  <div style="text-align:left;margin-bottom:14px">
+    <label style="display:block;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px">Contraseña</label>
+    <div style="display:flex;gap:6px">
+      <input id="guest-pass-show" readonly style="flex:1;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;color:var(--tx);font-size:12px;font-family:monospace;outline:none">
+      <button class="btn btn-s btn-sm" id="btn-copy-pass" style="justify-content:center">📋 Copiar</button>
+    </div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px">
+    <button class="btn" id="btn-wa-link" style="background:#25D366;color:#fff;justify-content:center">💬 Enviar por WhatsApp</button>
+    <button class="btn btn-p" id="btn-email-link" style="justify-content:center">✉️ Enviar por correo</button>
+    <button class="btn btn-s btn-sm" id="btn-copy-link" style="justify-content:center">🔗 Copiar link</button>
+  </div>
+  <button class="btn-gh" id="code-close" style="width:100%">Cerrar</button>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+
+var _role='', _guestStay=null;
+var _db={stays:[],hist:[]};
+var _gn=0,_gf=[],_mgn=0,_mgf=[],_detId=null,_detEditIdx=null,_manStayId=null;
+
+// ── SYNC ──────────────────────────────────────────────────────────
+function ss(s){
+  var d=document.getElementById('sdot'),t=document.getElementById('stxt');
+  if(!d)return;
+  if(s==='ok'){d.className='sdot';t.textContent='OK';}
+  else if(s==='saving'){d.className='sdot saving';t.textContent='Guardando...';}
+  else{d.className='sdot err';t.textContent='Error';}
+}
+function showLoad(msg){
+  document.getElementById('scr-login').style.display='none';
+  document.getElementById('scr-app').style.display='none';
+  document.getElementById('scr-load').style.display='flex';
+  document.getElementById('load-msg').textContent=msg||'Cargando...';
+}
+function hideLoad(){document.getElementById('scr-load').style.display='none';}
+
+function dbLoad(cb){
+  showLoad("Conectando...");
+  window.fbFetch("https://casabecas-8afea-default-rtdb.firebaseio.com/casahub.json",{},function(e,d){
+    hideLoad();
+    if(e){if(cb)cb(e);return;}
+    if(d){
+      _db.stays=Array.isArray(d.stays)?d.stays:(d.stays?Object.values(d.stays):[]);
+      _db.hist=Array.isArray(d.hist)?d.hist:(d.hist?Object.values(d.hist):[]);
+      _db.stayOwners=d.stayOwners||{};
+    }
+    ss("ok");
+    if(cb)cb(null);
+  });
+}
+
+function dbSave(cb){
+  ss("saving");
+  // Guardamos "stays" como mapa {id: stay}, no como array, para que la clave
+  // real en Firebase coincida con stay.id — así el mapeo /casahub/stayOwners
+  // (uid → stayId) funciona en las reglas de seguridad. Localmente seguimos
+  // trabajando con _db.stays como array; solo se transforma al serializar.
+  var staysMap={};
+  _db.stays.forEach(function(s){staysMap[s.id]=s;});
+  var payload={stays:staysMap,hist:_db.hist,stayOwners:_db.stayOwners||{}};
+  window.fbFetch("https://casabecas-8afea-default-rtdb.firebaseio.com/casahub.json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)},function(e){
+    if(e){ss("err");toast("Error al guardar","err");if(cb)cb(e);return;}
+    ss("ok");if(cb)cb(null);
+  });
+}
+
+// Guarda SOLO los campos de la estadía que las reglas de Firebase permiten
+// escribir al huésped (guests, obs, facturacion, guestConfirmed, guestLocked,
+// adminConfirmed, policyAccepted, guestConfirmedAt), mediante un PATCH
+// multi-location directo a /casahub/stays/{stay.id} — Firebase evalúa el
+// permiso de cada campo por separado, así que NO se puede reemplazar el nodo
+// de la estadía completo de una vez.
+function dbSaveGuestStay(stay,cb){
+  ss("saving");
+  var patch={
+    guests:stay.guests,
+    obs:stay.obs||'',
+    facturacion:stay.facturacion||null,
+    guestConfirmed:stay.guestConfirmed,
+    guestLocked:stay.guestLocked,
+    adminConfirmed:stay.adminConfirmed,
+    policyAccepted:stay.policyAccepted,
+    guestConfirmedAt:stay.guestConfirmedAt
+  };
+  window.fbFetch("https://casabecas-8afea-default-rtdb.firebaseio.com/casahub/stays/"+stay.id+".json",
+    {method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(patch)},
+    function(e){
+      if(e){ss("err");toast("Error al guardar","err");if(cb)cb(e);return;}
+      ss("ok");if(cb)cb(null);
+    });
+}
+
+// ── AISLAMIENTO POR ESTADÍA ──────────────────────────────────────
+// Crea una cuenta de Firebase Auth exclusiva para esta estadía, usando una
+// instancia secundaria de la app (así no se cierra la sesión del admin, que
+// es un problema conocido al usar createUserWithEmailAndPassword en la app
+// principal). Guarda uid+email en el objeto stay y un mapeo uid→stayId en
+// _db.stayOwners para que las reglas de Firebase puedan aislar cada estadía.
+function provisionGuestAccount(stay,cb){
+  try{
+    var aux=firebase.apps.find(function(a){return a.name==='auxProvision';})||firebase.initializeApp(window._fbCfg,'auxProvision');
+    var auxAuth=aux.auth();
+    var localPart='h'+stay.code.toLowerCase().replace(/[^a-z0-9]/g,'');
+    var email=localPart+'@casabecas.app';
+    var pass=stay.code.replace(/[^a-zA-Z0-9]/g,'');
+    if(pass.length<6)pass=(pass+'000000').slice(0,6);
+    auxAuth.createUserWithEmailAndPassword(email,pass).then(function(cred){
+      stay.guestEmail=email;
+      stay.guestUid=cred.user.uid;
+      _db.stayOwners=_db.stayOwners||{};
+      _db.stayOwners[cred.user.uid]=stay.id;
+      auxAuth.signOut();
+      if(cb)cb(null);
+    }).catch(function(err){if(cb)cb(err);});
+  }catch(err){if(cb)cb(err);}
+}
+
+
+function doAuthLogin(){
+  var email=document.getElementById('auth-email').value.trim();
+  var pass=document.getElementById('auth-pass').value;
+  var err=document.getElementById('lerr');
+  err.textContent='';
+  if(!email||!pass){err.textContent='Completa correo y contraseña';return;}
+  err.textContent='Verificando...';
+  document.getElementById('scr-login').style.display='none';
+  showLoad('Iniciando sesión...');
+  window._fbAuth.signInWithEmailAndPassword(email,pass)
+    .then(function(uc){
+      var uid=uc.user.uid;
+      var role=window._ROLES[uid];
+      if(role){
+        _role=role; window._appRole=role;
+        dbLoad(function(e){
+          if(e){
+            hideLoad();
+            document.getElementById('scr-login').style.display='flex';
+            err.textContent='Error cargando datos: '+e.message;
+            return;
+          }
+          if(role==='guest'){
+            // Huésped (cuenta compartida legacy): mostrar formulario nombre+código
+            hideLoad();
+            showGuestValidation();
+          } else {
+            // Admin u operador: entrar directo
+            startApp();
+          }
+        });
+        return;
+      }
+      // No está en el mapa fijo: puede ser una cuenta de huésped por estadía.
+      // Verificamos el mapeo /casahub/stayOwners/{uid} (permitido solo para el propio uid).
+      window.fbFetch("https://casabecas-8afea-default-rtdb.firebaseio.com/casahub/stayOwners/"+uid+".json",{},function(e2,stayId){
+        if(e2||!stayId){
+          hideLoad();
+          document.getElementById('scr-login').style.display='flex';
+          err.textContent='Usuario no autorizado';
+          window._fbAuth.signOut();
+          return;
+        }
+        _role='guest'; window._appRole='guest';
+        // Esta cuenta SOLO puede leer su propia estadía (/casahub/stays/{stayId}),
+        // no toda la base — por eso no usamos dbLoad() aquí.
+        window.fbFetch("https://casabecas-8afea-default-rtdb.firebaseio.com/casahub/stays/"+stayId+".json",{},function(e3,stayData){
+          if(e3||!stayData){
+            hideLoad();
+            document.getElementById('scr-login').style.display='flex';
+            err.textContent='No se encontró tu estadía. Contacta al administrador.';
+            window._fbAuth.signOut();
+            return;
+          }
+          if(!stayData.id)stayData.id=stayId;
+          _db.stays=[stayData];
+          _db.hist=[];
+          _guestStay=stayData;
+          hideLoad();
+          startApp();
+        });
+      });
+    })
+    .catch(function(e){
+      hideLoad();
+      document.getElementById('scr-login').style.display='flex';
+      err.textContent='❌ Correo o contraseña incorrectos';
+    });
+}
+
+function doLogout(){
+  if(window._fbAuth)window._fbAuth.signOut();
+  _role="";_guestStay=null;window._appRole="";
+  document.getElementById("scr-app").style.display="none";
+  document.getElementById("scr-login").style.display="flex";
+  document.getElementById("auth-email").value="";
+  document.getElementById("auth-pass").value="";
+  var lerr=document.getElementById("lerr");
+  if(lerr)lerr.textContent="";
+  // Reset guest validation screen
+  var sgv=document.getElementById("scr-guest-val");
+  if(sgv)sgv.style.display="none";
+  var vnom=document.getElementById("val-nombre");
+  if(vnom)vnom.value="";
+  var vcod=document.getElementById("val-codigo");
+  if(vcod)vcod.value="";
+  var lguest=document.getElementById("lerr-guest");
+  if(lguest)lguest.textContent="";
+}
+
+function startApp(){
+  document.getElementById('scr-login').style.display='none';
+  document.getElementById('scr-load').style.display='none';
+  document.getElementById('scr-app').style.display='block';
+  var rb=document.getElementById('rbadge');
+  if(_role==='admin'){
+    rb.textContent='🔑 Admin';rb.className='rbadge rb-a';rb.style.display='inline-flex';
+    ['btn-manual','btn-hist','btn-dl'].forEach(function(id){
+      var el=document.getElementById(id);if(el)el.style.display='inline-flex';
+    });
+    var btnAudit=document.getElementById('btn-audit');
+    if(btnAudit)btnAudit.style.display='inline-flex';
+    document.getElementById('apanel').style.display='block';
+    document.getElementById('stats').style.display='grid';
+  } else if(_role==='oper'){
+    rb.textContent='🔧 Operador';rb.className='rbadge rb-o';rb.style.display='inline-flex';
+    var btnH=document.getElementById('btn-hist');if(btnH)btnH.style.display='inline-flex';
+    document.getElementById('stats').style.display='grid';
+  } else {
+    rb.textContent='🏠 Huésped';rb.className='rbadge rb-g';rb.style.display='inline-flex';
+    if(_guestStay){showGuestForm(_guestStay);return;}
+  }
+  renderStays();
+}
+
+// ── RENDER ────────────────────────────────────────────────────────
+function renderStays(){
+  var stays=_db.stays;
+  if(_role==='admin'||_role==='oper'){
+    var act=stays.filter(function(s){return s.active;}).length;
+    var gs=stays.reduce(function(a,s){return a+(s.guests?s.guests.length:0);},0);
+    document.getElementById('st-t').textContent=stays.length;
+    document.getElementById('st-a').textContent=act;
+    document.getElementById('st-g').textContent=gs;
+    document.getElementById('st-h').textContent=_db.hist.length;
+  }
+  var c=document.getElementById('sc');
+  var list=(_role==='admin'||_role==='oper')?stays.slice().reverse():stays.filter(function(s){return _guestStay&&s.code===_guestStay.code&&s.active;});
+  if(!list.length){
+    c.innerHTML='<div class="empty"><div style="font-size:40px">'+ (_role==='admin'?'🏠':'📋')+'</div><p style="margin-top:10px">'+ ((_role==='admin'||_role==='oper')?'No hay estadías. Crea la primera arriba.':'Contacta al administrador.')+'</p></div>';
+    return;
+  }
+  c.innerHTML=list.map(renderCard).join('');
+}
+
+function renderCard(s){
+  var gc=s.guests?s.guests.length:0;
+  var lim=s.maxGuests?'<span style="font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--s2);color:'+(gc>=s.maxGuests?'var(--re)':'var(--mu)')+';border:1px solid var(--bd)">👥 '+gc+'/'+s.maxGuests+'</span>':'<span style="font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;background:var(--s2);color:var(--mu);border:1px solid var(--bd)">👤 '+gc+'</span>';
+  var pol=s.policyAccepted?'<span style="font-size:10px;background:rgba(56,224,123,.15);color:var(--gr);border:1px solid rgba(56,224,123,.3);padding:2px 8px;border-radius:20px;font-weight:600">✓ LOPDP</span>':'<span style="font-size:10px;background:rgba(255,71,87,.1);color:var(--re);border:1px solid rgba(255,71,87,.2);padding:2px 8px;border-radius:20px;font-weight:600">⚠ Pendiente</span>';
+  var gRows='';
+  if(s.guests&&s.guests.length){
+    gRows='<table class="gtable"><thead><tr><th>#</th><th>Nombre</th><th>Cédula</th><th colspan="2">Contacto</th><th>Obs.</th></tr></thead><tbody>'+
+      s.guests.map(function(g,i){var fn=g.name||(((g.nombres||'')+' '+(g.apellidos||'')).trim())||'—';var ced=g.doc||g.cedula||'—';var tel=g.tel?(' · 📞'+g.tel):'';var eml=(i===0&&g.email)?(' · ✉️'+g.email):'';return '<tr><td style="color:var(--mu)">'+(i+1)+'</td><td style="font-weight:600">'+fn+'</td><td style="font-family:monospace">'+ced+'</td><td colspan="2" style="font-size:11px;color:var(--mu)">'+tel+eml+'</td><td style="color:var(--or)">'+(g.obs||'')+'</td></tr>';}).join('')+
+    '</tbody></table>';
+  }
+  var fb='';
+  if(s.facturacion){var f=s.facturacion;
+    var fnombre=f.nombre||'—';var fruc=f.ruc||'—';var fdir=f.dir||f.direccion||'—';var ftel=f.tel||f.telefono||'—';var femail=f.email||'—';
+    fb='<div class="fact-box"><div class="fbt">🧾 Facturación</div><div class="fgrid">'+
+      '<div class="ff"><strong>A nombre de: </strong>'+fnombre+'</div>'+
+      '<div class="ff"><strong>RUC/Cédula: </strong>'+fruc+'</div>'+
+      '<div class="ff"><strong>Teléfono: </strong>'+ftel+'</div>'+
+      '<div class="ff"><strong>Email: </strong>'+femail+'</div>'+
+      '<div class="ff" style="grid-column:1/-1"><strong>Dirección: </strong>'+fdir+'</div>'+
+    '</div></div>';
+  }
+  var acts='';
+  var sid=s.id;
+  if(_role==='admin'){
+    acts+='<button class="btn btn-g btn-sm" data-id="'+sid+'" onclick="openDetail(this.dataset.id)">👁 Ver/Editar</button>';
+    if(s.active)acts+='<button class="btn btn-p btn-sm" data-id="'+sid+'" onclick="confirmStay(this.dataset.id)">'+(s.guestConfirmed&&s.guestLocked?'✅ Confirmada':'✅ Confirmar estadía')+'</button>';
+    if(s.active)acts+='<button class="btn btn-d btn-sm" data-id="'+sid+'" onclick="doCheckOut(this.dataset.id)">🚪 Check-out</button>';
+    acts+='<button class="btn btn-sm btn-s" data-id="'+sid+'" onclick="openCode(this.dataset.id)">🔗 Link</button>';
+    acts+='<button class="btn btn-sm btn-s" data-id="'+sid+'" onclick="printStay(this.dataset.id)">🖨 Imprimir</button>';
+    if(isAdmin()) acts+='<button class="btn btn-d btn-sm" data-id="'+sid+'" onclick="delStay(this.dataset.id)">🗑</button>';
+    if(s.guestConfirmed&&s.guestLocked){
+      acts+='<button class="btn btn-sm" data-id="'+sid+'" onclick="unlockGuestForm(this.dataset.id)" style="background:rgba(255,159,67,.15);color:var(--or);border:1px solid var(--or);font-size:11px">🔓 Habilitar edición</button>';
+    }
+  } else if(_role==='oper'){
+    acts+='<button class="btn btn-g btn-sm" data-id="'+sid+'" onclick="openDetail(this.dataset.id)">👁 Ver</button>';
+    acts+='<button class="btn btn-sm btn-s" data-id="'+sid+'" onclick="printStay(this.dataset.id)">🖨 Imprimir</button>';
+  } else {
+    if(!s.guests||!s.guests.length)acts+='<button class="btn btn-p btn-sm" data-id="'+sid+'" onclick="openReg(this.dataset.id)">✍️ Registrar</button>';
+  }
+return '<div class="stay-card '+(s.active?'on':'')+'">'+
+    '<div class="shead"><div><div class="sname">'+(s.label||'Estadía')+'</div><div class="sdates">'+(s.checkin||'—')+' → '+(s.checkout||'—')+'</div></div>'+
+    (_role==='admin'?'<div class="scode">'+s.code+'</div>':'')+
+    '<span class="sbadge '+(s.active?'sb-on':'sb-off')+'">'+(s.active?'Activa':'Finalizada')+'</span>'+
+    (s.adminConfirmed?'<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(56,224,123,.15);color:var(--gr);border:1px solid rgba(56,224,123,.3)">✅ Admin Confirmada</span>':
+     s.guestConfirmed&&s.guestLocked?'<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(108,99,255,.15);color:var(--ac);border:1px solid rgba(108,99,255,.3)">📋 En revisión</span>':
+     s.guestConfirmed?'<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(255,159,67,.15);color:var(--or);border:1px solid rgba(255,159,67,.3)">✏️ En edición</span>':
+     '<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(122,127,153,.15);color:var(--mu);border:1px solid var(--bd)">⏳ Pendiente</span>')+
+    lim+pol+'</div>'+
+    (s.guests&&s.guests.length?gRows:'<p style="font-size:12px;color:var(--mu);margin-bottom:12px">⏳ Pendiente de registro.</p>')+fb+
+    (acts?'<div class="sacts">'+acts+'</div>':'')+
+  '</div>';
+}
+
+// ── STAYS ─────────────────────────────────────────────────────────
+function genCode(){
+  var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',s='';
+  for(var i=0;i<8;i++)s+=c[Math.floor(Math.random()*c.length)];
+  document.getElementById('s-code').value=s.slice(0,4)+'-'+s.slice(4);
+}
+function createStay(){
+  var lbl=document.getElementById('s-lbl').value.trim();
+  var code=document.getElementById('s-code').value.trim();
+  if(!lbl||!code){toast('Completa nombre y clave','err');return;}
+  if(_db.stays.find(function(s){return s.code===code;})){toast('Clave ya existe','err');return;}
+  var id='s'+Date.now();
+  var maxG=document.getElementById('s-max').value;
+  var stay={id:id,label:lbl,
+    checkin:document.getElementById('s-in').value,
+    checkout:document.getElementById('s-out').value,
+    code:code,active:true,guests:[],facturacion:null,
+    policyAccepted:false,maxGuests:maxG?parseInt(maxG):null,
+    createdAt:now()};
+  _db.stays.push(stay);
+  _db.hist.unshift({tipo:'create',stay:lbl,fecha:now(),detalle:'Estadía creada · Clave: '+code});
+  toast('Creando acceso del huésped...','ok');
+  provisionGuestAccount(stay,function(perr){
+    if(perr){toast('⚠️ Estadía creada pero no se pudo aislar el acceso: '+(perr.message||perr),'warn');}
+    dbSave(function(e){
+      if(e)return;
+      ['s-lbl','s-in','s-out','s-code','s-max'].forEach(function(i){document.getElementById(i).value='';});
+      showCodeModal(stay);
+      renderStays();toast('Estadía creada','ok');
+    });
+  });
+}
+function showCodeModal(s){
+  document.getElementById('code-show').textContent=s.code;
+  var base='https://cblogin.netlify.app';
+  var link=base;
+  document.getElementById('guest-link').value=link;
+  var loginEmail=s.guestEmail||'registro@casabecas.app';
+  var loginPass=s.guestEmail?s.code.replace(/[^a-zA-Z0-9]/g,''):'la proporcionada por el administrador';
+  document.getElementById('guest-email-show').value=loginEmail;
+  document.getElementById('guest-pass-show').value=loginPass;
+  function copyField(inputId,text,label){
+    navigator.clipboard.writeText(text).then(function(){toast(label+' copiado','ok');}).catch(function(){
+      var inp=document.getElementById(inputId);inp.select();document.execCommand('copy');toast(label+' copiado','ok');
+    });
+  }
+  document.getElementById('btn-copy-email').onclick=function(){copyField('guest-email-show',loginEmail,'Correo');};
+  document.getElementById('btn-copy-pass').onclick=function(){copyField('guest-pass-show',loginPass,'Contraseña');};
+  var gamesBlock='\n\n🎮 *¿Quieres alquilar juegos para tu estadía?*\nIngresa a la app de juegos con la misma contraseña. Busca los juegos que te gusten y da clic en *"Elegir"* en cada uno. Cuando termines, ve a *"Mi selección"* (abajo a la derecha) para ver el total y enviar tu pedido por WhatsApp o correo. ¡Así de fácil!\n\n¡Pásala genial! 🎉';
+  document.getElementById('btn-wa-link').onclick=function(){
+    var msg='*Registro CasaBecas*\n\nHola! Este es tu acceso para registrar datos de la estadia *'+s.label+'*:\n\nLink: '+base+'\n\nPasos para ingresar:\n1. Correo: '+loginEmail+'\n2. Contrasena: '+loginPass+'\n3. Llena tus datos y envia\n\n(Puedes mantener presionado el correo o la contrasena para copiarlos)\n\nSi necesitas corregir, solicita al administrador.'+gamesBlock;
+    window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+  };
+  document.getElementById('btn-email-link').onclick=function(){
+    var sub=encodeURIComponent('Registro de estadia CasaBecas - '+s.label);
+    var body=encodeURIComponent('Hola!\n\nTu acceso para la estadia '+s.label+':\n\nLink: '+base+'\nCorreo: '+loginEmail+'\nContrasena: '+loginPass+'\n\nSi necesitas corregir, solicita al administrador.'+gamesBlock+'\n\nCasaBecas');
+    window.open('mailto:?subject='+sub+'&body='+body,'_blank');
+  };
+  document.getElementById('btn-copy-link').onclick=function(){
+    navigator.clipboard.writeText(link).then(function(){toast('Link copiado','ok');}).catch(function(){
+      var inp=document.getElementById('guest-link');inp.select();document.execCommand('copy');toast('Link copiado','ok');
+    });
+  };
+  openOv('ov-code');
+}
+// Elimina la cuenta de acceso (Firebase Auth) creada para el huésped al hacer
+// check-out. Usa una instancia auxiliar de Firebase para iniciar sesión como
+// el propio huésped (con las credenciales que ya conocemos) y así poder
+// autoeliminarse sin necesidad de privilegios de administrador. Esto NO borra
+// la información de la estadía ni de los huéspedes registrados (guests,
+// facturación, fechas, etc.) — solo revoca el acceso y limpia guestEmail /
+// guestUid / stayOwners.
+function deleteGuestAccount(stay,cb){
+  if(!stay.guestEmail||!stay.guestUid){if(cb)cb(null);return;}
+  try{
+    var aux=firebase.apps.find(function(a){return a.name==='auxProvision';})||firebase.initializeApp(window._fbCfg,'auxProvision');
+    var auxAuth=aux.auth();
+    var pass=stay.code.replace(/[^a-zA-Z0-9]/g,'');
+    if(pass.length<6)pass=(pass+'000000').slice(0,6);
+    auxAuth.signInWithEmailAndPassword(stay.guestEmail,pass).then(function(cred){
+      cred.user.delete().then(function(){
+        if(_db.stayOwners&&stay.guestUid)delete _db.stayOwners[stay.guestUid];
+        stay.guestEmail=null;stay.guestUid=null;
+        try{auxAuth.signOut();}catch(e2){}
+        if(cb)cb(null);
+      }).catch(function(err){try{auxAuth.signOut();}catch(e2){}if(cb)cb(err);});
+    }).catch(function(err){
+      // Si ya no existe o falla el login, igual limpiamos la referencia local.
+      if(_db.stayOwners&&stay.guestUid)delete _db.stayOwners[stay.guestUid];
+      stay.guestEmail=null;stay.guestUid=null;
+      if(cb)cb(err);
+    });
+  }catch(err){if(cb)cb(err);}
+}
+function doCheckOut(id){
+  if(!confirm('¿Confirmar check-out?'))return;
+  var s=_db.stays.find(function(x){return x.id===id;});if(!s)return;
+  s.active=false;
+  _db.hist.unshift({tipo:'checkout',stay:s.label,fecha:now(),detalle:'Check-out registrado'});
+  toast('Registrando check-out...','ok');
+  deleteGuestAccount(s,function(delErr){
+    dbSave(function(e){
+      if(e)return;
+      renderStays();
+      if(delErr)toast('Check-out registrado (no se pudo revocar el acceso del huésped)','warn');
+      else toast('Check-out registrado','ok');
+    });
+  });
+}
+function delStay(id){
+  if(!isAdmin()){toast('Solo el administrador puede eliminar estadías','err');return;}
+  if(!confirm('¿Eliminar esta estadía? No se puede deshacer.'))return;
+  _db.stays=_db.stays.filter(function(s){return s.id!==id;});
+  dbSave(function(e){if(!e){renderStays();toast('Eliminada','warn');}});
+}
+
+// ── REGISTRO HUÉSPED (3 pasos) ────────────────────────────────────
+function goStep(n){
+  [1,2,3].forEach(function(i){
+    document.getElementById('step-'+i).style.display=i===n?'block':'none';
+    var ind=document.getElementById('si'+i);
+    ind.style.background=i===n?'var(--ac)':i<n?'var(--gr)':'var(--s2)';
+    ind.style.color=i<=n?'#fff':'var(--mu)';
+  });
+}
+function openReg(id){
+  var stay=_db.stays.find(function(x){return x.id===id;});
+  if(!stay&&_guestStay)stay=_db.stays.find(function(x){return x.code===_guestStay.code;});
+  if(!stay){toast('Estadía no encontrada','err');return;}
+  _guestStay=stay;
+  _gn=0;_gf=[];
+  document.getElementById('gfc').innerHTML='';
+  ['f-dir','f-ruc','f-tel','f-email'].forEach(function(i){document.getElementById(i).value='';});
+  document.getElementById('acb').checked=false;chkBtn();
+  var max=stay.maxGuests;
+  document.getElementById('step1-sub').textContent=max?'Debes ingresar '+max+' huésped(es). El primero es el responsable.':'Ingresa todos los huéspedes. El primero es el responsable.';
+  goStep(1);addGF();openOv('ov-reg');
+}
+function addGF(){
+  var max=_guestStay?_guestStay.maxGuests:null;
+  if(max&&_gf.length>=max){toast('Límite de '+max+' huéspedes para esta estadía','err');return;}
+  _gn++;var n=_gn;
+  var d=document.createElement('div');d.className='gfr';d.id='gfr'+n;
+  d.innerHTML='<div class="gfn">Huésped #'+n+(n===1?' — Responsable principal':'')+' </div>'+
+    (n>1?'<button class="rmg" onclick="rmGF('+n+')">✕</button>':'')+
+    '<div class="r2"><div class="fg"><label>Nombres</label><input id="gn'+n+'" placeholder="Nombres" oninput="updFQ()"></div>'+
+    '<div class="fg"><label>Apellidos</label><input id="ga'+n+'" placeholder="Apellidos" oninput="updFQ()"></div></div>'+
+    '<div class="r3"><div class="fg"><label>Cédula / Pasaporte</label><input id="gc'+n+'" placeholder="1234567890"></div>'+
+    '<div class="fg"><label>Edad</label><input type="number" id="ge'+n+'" placeholder="30"></div>'+
+    '<div class="fg"><label>Sexo</label><select id="gs'+n+'"><option value="">—</option><option>Masculino</option><option>Femenino</option><option>Otro</option></select></div></div>'+
+    '<div class="fg"><label>Observaciones</label><input id="go'+n+'" placeholder="Opcional..."></div>';
+  document.getElementById('gfc').appendChild(d);_gf.push(n);updFQ();
+}
+function rmGF(n){var e=document.getElementById('gfr'+n);if(e)e.remove();_gf=_gf.filter(function(x){return x!==n;});updFQ();}
+function updFQ(){
+  var sel=document.getElementById('fq'),cur=sel?sel.value:'';
+  if(!sel)return;
+  sel.innerHTML='<option value="">Selecciona...</option>';
+  _gf.forEach(function(n){
+    var nom=(document.getElementById('gn'+n)||{}).value||'';
+    var ape=(document.getElementById('ga'+n)||{}).value||'';
+    var o=document.createElement('option');o.value=n;o.textContent=(nom+' '+ape).trim()||'Huésped #'+n;
+    sel.appendChild(o);
+  });
+  if(cur)sel.value=cur;
+}
+function chkBtn(){var ok=document.getElementById('acb').checked;document.getElementById('btn-submit').disabled=!ok;document.getElementById('btn-submit').style.opacity=ok?'1':'.4';}
+function nextStep1(){
+  var ok=true;_gf.forEach(function(n){
+    var nom=(document.getElementById('gn'+n)||{}).value||'';
+    var ape=(document.getElementById('ga'+n)||{}).value||'';
+    var ced=(document.getElementById('gc'+n)||{}).value||'';
+    if(!nom||!ape||!ced)ok=false;
+  });
+  if(!_gf.length){toast('Agrega al menos un huésped','err');return;}
+  if(!ok){toast('Completa nombres, apellidos y cédula de todos','err');return;}
+  var max=_guestStay?_guestStay.maxGuests:null;
+  if(max&&_gf.length<max){if(!confirm('Solo ingresaste '+_gf.length+' de '+max+' huéspedes. ¿Continuar?'))return;}
+  updFQ();goStep(2);
+}
+function nextStep2(){goStep(3);}
+function submitReg(){
+  var guests=[];
+  _gf.forEach(function(n){
+    guests.push({nombres:(document.getElementById('gn'+n)||{}).value||'',
+      apellidos:(document.getElementById('ga'+n)||{}).value||'',
+      cedula:(document.getElementById('gc'+n)||{}).value||'',
+      edad:(document.getElementById('ge'+n)||{}).value||'',
+      sexo:(document.getElementById('gs'+n)||{}).value||'',
+      obs:(document.getElementById('go'+n)||{}).value||''});
+  });
+  if(!guests.length||!guests[0].cedula){toast('Datos incompletos','err');return;}
+  var fq=document.getElementById('fq').value;
+  var fg=fq?guests[parseInt(fq)-1]:guests[0];
+  var fac={nombre:fg?fg.nombres+' '+fg.apellidos:'',
+    ruc:document.getElementById('f-ruc').value.trim(),
+    direccion:document.getElementById('f-dir').value.trim(),
+    telefono:document.getElementById('f-tel').value.trim(),
+    email:document.getElementById('f-email').value.trim()};
+  var s=_db.stays.find(function(x){return x.code===(_guestStay?_guestStay.code:'');});
+  if(!s){toast('Estadía no encontrada','err');return;}
+  var n=now();
+  s.guests=guests;s.facturacion=fac;s.policyAccepted=true;s.policyDate=n;
+  _db.hist.unshift({tipo:'checkin',stay:s.label,fecha:n,
+    detalle:'Check-in: '+guests.length+' huésped(es). Responsable: '+guests[0].nombres+' '+guests[0].apellidos,
+    guests:guests.map(function(g){return g.nombres+' '+g.apellidos+' ('+g.cedula+')';}),
+    facturacion:fac,policyAccepted:true});
+  closeOv('ov-reg');
+  showLoad('Guardando registro...');
+  dbSave(function(e){
+    hideLoad();
+    document.getElementById('scr-app').style.display='block';
+    if(!e){renderStays();toast('Registro guardado correctamente','ok');}
+  });
+}
+
+// ── VER/EDITAR ESTADÍA ────────────────────────────────────────────
+function openDetail(id){
+  _detId=id;_detEditIdx=null;
+  var s=_db.stays.find(function(x){return x.id===id;});if(!s)return;
+  document.getElementById('det-title').textContent=s.label;
+  document.getElementById('det-sub').textContent=(s.checkin||'—')+' → '+(s.checkout||'—')+' · Clave: '+s.code;
+  document.getElementById('det-new-form').style.display='none';
+  // Hide edit facturacion for oper
+  var editFact=document.getElementById('det-edit-fact');
+  if(editFact)editFact.style.display=isAdmin()?'block':'none';
+  // Hide add guest button for oper
+  var btnAddG=document.getElementById('det-btn-addg');
+  if(btnAddG)btnAddG.style.display=isAdmin()?'inline-flex':'none';
+  renderDetGuests();renderDetFact();
+  openOv('ov-detail');
+}
+function renderDetGuests(){
+  var s=_db.stays.find(function(x){return x.id===_detId;});
+  var c=document.getElementById('det-guests');
+  if(!s||!s.guests||!s.guests.length){
+    c.innerHTML='<p style="font-size:13px;color:var(--mu);margin-bottom:12px;padding:12px;background:var(--bg);border-radius:8px">Sin huéspedes registrados.</p>';
+    return;
+  }
+  c.innerHTML=s.guests.map(function(g,i){
+    // Support both old format (nombres/apellidos/cedula) and new format (name/doc)
+    var fullName=g.name||(((g.nombres||'')+' '+(g.apellidos||'')).trim())||'—';
+    var cedula=g.doc||g.cedula||'—';
+    var edad=g.edad||'—';
+    var sexo=g.sexo||'—';
+    var obs=g.obs||g.tel||(i===0?g.email:'')||'';
+    var tel=g.tel||'';
+    var email=(i===0)?g.email||'':'';
+
+    if(_detEditIdx===i){
+      return '<div style="background:var(--bg);border:2px solid var(--ye);border-radius:12px;padding:14px;margin-bottom:10px">'+
+        '<div style="font-size:11px;font-weight:700;color:var(--ye);margin-bottom:10px">EDITANDO HUÉSPED #'+(i+1)+'</div>'+
+        '<div class="r2"><div class="fg"><label>Nombre completo</label><input id="eg-nom" value="'+fullName+'"></div></div>'+
+        '<div class="r3"><div class="fg"><label>Cédula / Pasaporte</label><input id="eg-ced" value="'+cedula+'"></div>'+
+        '<div class="fg"><label>Teléfono</label><input id="eg-tel" value="'+tel+'"></div>'+
+        (i===0?'<div class="fg"><label>Email</label><input id="eg-email" value="'+email+'"></div>':'<input type="hidden" id="eg-email" value="'+email+'">')+
+        '</div>'+
+        '<div class="fg"><label>Observaciones</label><input id="eg-obs" value="'+(g.obs||'')+'"></div>'+
+        '<div style="display:flex;gap:8px;justify-content:flex-end">'+
+          '<button class="btn-gh" onclick="cancelDetEdit()">Cancelar</button>'+
+          '<button class="btn btn-p" onclick="saveDetGuest('+i+')">💾 Guardar</button>'+
+        '</div></div>';
+    }
+    return '<div style="background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:8px;display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap">'+
+      '<div style="flex:1;min-width:160px">'+
+        '<div style="font-size:13px;font-weight:700">'+(i+1)+'. '+fullName+'</div>'+
+        '<div style="font-size:11px;color:var(--mu);font-family:monospace">'+cedula+
+          (tel?' · 📞 '+tel:'')+
+          (email?' · ✉️ '+email:'')+
+        '</div>'+
+        (obs&&obs!==tel&&obs!==email?'<div style="font-size:11px;color:var(--or);margin-top:3px">📝 '+obs+'</div>':'')+
+      '</div>'+
+      (isAdmin()?'<div style="display:flex;gap:6px;flex-shrink:0">'+
+        '<button class="btn btn-y btn-sm" onclick="startDetEdit('+i+')">✏️</button>'+
+        '<button class="btn btn-d btn-sm" onclick="delDetGuest('+i+')">🗑</button>'+
+      '</div>':'')+
+      '</div>';
+  }).join('');
+}
+function startDetEdit(i){_detEditIdx=i;renderDetGuests();}
+function cancelDetEdit(){_detEditIdx=null;renderDetGuests();}
+function saveDetGuest(i){
+  var s=_db.stays.find(function(x){return x.id===_detId;});
+  if(!s||!s.guests[i])return;
+  var nom=(document.getElementById('eg-nom')||{}).value||'';
+  var ced=(document.getElementById('eg-ced')||{}).value||'';
+  var tel=(document.getElementById('eg-tel')||{}).value||'';
+  var email=(document.getElementById('eg-email')||{}).value||'';
+  var obs=(document.getElementById('eg-obs')||{}).value||'';
+  if(!nom||!ced){toast('Nombre y cédula son obligatorios','err');return;}
+  s.guests[i]={name:nom,doc:ced,tel:tel,email:email,obs:obs};
+  dbSave(function(e){
+    if(!e){_detEditIdx=null;renderDetGuests();toast('Guardado','ok');}
+    else{toast('Error al guardar','err');}
+  });
+}
+function delDetGuest(i){
+  var s=_db.stays.find(function(x){return x.id===_detId;});if(!s||!s.guests)return;
+  var g=s.guests[i];
+  if(!confirm('¿Eliminar a '+g.nombres+' '+g.apellidos+'?'))return;
+  _db.hist.unshift({tipo:'edit',stay:s.label,fecha:now(),detalle:'Huésped eliminado: '+g.nombres+' '+g.apellidos});
+  s.guests.splice(i,1);
+  dbSave(function(e){if(!e){renderDetGuests();renderDetFact();renderStays();toast('Eliminado','ok');}});
+}
+function addDetGuest(){
+  document.getElementById('det-new-form').style.display='block';
+  ['ng-nom','ng-ape','ng-ced','ng-obs'].forEach(function(i){var el=document.getElementById(i);if(el)el.value='';});
+  document.getElementById('ng-edad').value='';document.getElementById('ng-sex').value='';
+}
+function saveNewDetGuest(){
+  var s=_db.stays.find(function(x){return x.id===_detId;});if(!s)return;
+  var nom=(document.getElementById('ng-nom')||{}).value||'';
+  var ape=(document.getElementById('ng-ape')||{}).value||'';
+  var ced=(document.getElementById('ng-ced')||{}).value||'';
+  if(!nom||!ape||!ced){toast('Completa nombres, apellidos y cédula','err');return;}
+  if(!s.guests)s.guests=[];
+  s.guests.push({nombres:nom,apellidos:ape,cedula:ced,
+    edad:(document.getElementById('ng-edad')||{}).value||'',
+    sexo:(document.getElementById('ng-sex')||{}).value||'',
+    obs:(document.getElementById('ng-obs')||{}).value||''});
+  _db.hist.unshift({tipo:'edit',stay:s.label,fecha:now(),detalle:'Huésped agregado por admin: '+nom+' '+ape});
+  document.getElementById('det-new-form').style.display='none';
+  dbSave(function(e){if(!e){renderDetGuests();renderDetFact();renderStays();toast('Huésped agregado','ok');}});
+}
+function renderDetFact(){
+  var s=_db.stays.find(function(x){return x.id===_detId;});
+  var f=s&&s.facturacion?s.facturacion:{};
+  var _fn=f.nombre||'';
+  var _fr=f.ruc||'';
+  var _fd=f.dir||f.direccion||'';
+  var _ft=f.tel||f.telefono||'';
+  var _fe=f.email||'';
+  document.getElementById('det-fact-view').innerHTML=_fn?
+    '<strong>'+_fn+'</strong>'+(f.ruc?' · '+_fr:'')+
+    (_fd?'<br>'+_fd:'')+(_ft?' · '+_ft:'')+(_fe?'<br>'+_fe:''):
+    '<span style="color:var(--mu);font-style:italic">Sin datos de facturación registrados.</span>';
+  var sel=document.getElementById('det-fq');
+  sel.innerHTML='<option value="">— Seleccionar huésped para llenar datos —</option>';
+  (s&&s.guests||[]).forEach(function(g,i){
+    var gname=g.name||((g.nombres||'')+' '+(g.apellidos||'')).trim();
+    var o=document.createElement('option');
+    o.value=i;
+    o.textContent=(i===0?'👤 (Principal) ':'')+gname;
+    if(_fn&&_fn===gname)o.selected=true;
+    sel.appendChild(o);
+  });
+  var fnEl=document.getElementById('det-fnombre');
+  if(fnEl)fnEl.value=_fn;
+  document.getElementById('det-ruc').value=_fr;
+  document.getElementById('det-dir').value=_fd;
+  document.getElementById('det-tel').value=_ft;
+  document.getElementById('det-email').value=_fe;
+}
+function saveDetFact(){
+  if(!isAdmin()){toast('Solo el administrador puede editar la facturación','err');return;}
+  var s=_db.stays.find(function(x){return x.id===_detId;});if(!s)return;
+  var sel=document.getElementById('det-fq');
+  var gname='';
+  if(sel.value!==''&&s.guests){
+    var g=s.guests[parseInt(sel.value)];
+    if(g)gname=g.name||((g.nombres||'')+' '+(g.apellidos||'')).trim();
+  }
+  var ruc=document.getElementById('det-ruc').value.trim();
+  var dir=document.getElementById('det-dir').value.trim();
+  var tel=document.getElementById('det-tel').value.trim();
+  var email=document.getElementById('det-email').value.trim();
+  var fnombreEl=document.getElementById('det-fnombre');
+  var nombre=(fnombreEl&&fnombreEl.value.trim())||gname||(s.facturacion&&s.facturacion.nombre)||'';
+  // Save in unified format
+  s.facturacion={nombre:nombre,ruc:ruc,dir:dir,direccion:dir,tel:tel,telefono:tel,email:email};
+  _db.hist.unshift({tipo:'edit',stay:s.label,fecha:now(),detalle:'Facturación actualizada'});
+  dbSave(function(e){if(!e){renderDetFact();renderStays();toast('Facturación guardada','ok');}
+    else{toast('Error al guardar','err');}});
+}
+
+// ── INGRESO MANUAL ────────────────────────────────────────────────
+function manGoStep(n){
+  [1,2,3].forEach(function(i){
+    document.getElementById('man-step-'+i).style.display=i===n?'block':'none';
+    var ind=document.getElementById('mi'+i);
+    ind.style.background=i===n?'var(--ac)':i<n?'var(--gr)':'var(--s2)';
+    ind.style.color=i<=n?'#fff':'var(--mu)';
+  });
+}
+function openManual(stayId){
+  _mgn=0;_mgf=[];_manStayId=stayId||null;
+  var sel=document.getElementById('man-stay-sel');
+  sel.innerHTML='<option value="">Selecciona...</option>';
+  _db.stays.filter(function(s){return s.active;}).forEach(function(s){
+    var o=document.createElement('option');o.value=s.id;o.textContent=s.label;
+    if(s.id===stayId)o.selected=true;sel.appendChild(o);
+  });
+  document.getElementById('man-gfc').innerHTML='';
+  ['man-dir','man-ruc','man-tel','man-email'].forEach(function(i){var el=document.getElementById(i);if(el)el.value='';});
+  if(stayId){
+    var s=_db.stays.find(function(x){return x.id===stayId;});
+    if(s&&s.guests&&s.guests.length){s.guests.forEach(function(g){addManGF(g);});}
+    else{addManGF(null);}
+    if(s&&s.facturacion){
+      document.getElementById('man-dir').value=s.facturacion.direccion||'';
+      document.getElementById('man-ruc').value=s.facturacion.ruc||'';
+      document.getElementById('man-tel').value=s.facturacion.telefono||'';
+      document.getElementById('man-email').value=s.facturacion.email||'';
+    }
+  } else {addManGF(null);}
+  manGoStep(1);openOv('ov-manual');
+}
+function addManGF(g){
+  _mgn++;var n=_mgn;
+  var d=document.createElement('div');d.className='gfr';d.id='mgfr'+n;
+  var nacs=['Ecuador','Colombia','Perú','Venezuela','Argentina','Chile','Brasil','Bolivia','Paraguay','Uruguay','México','España','Estados Unidos','Otro'];
+  var nacOpts=nacs.map(function(v){return '<option'+(g&&g.nacionalidad===v?' selected':'')+'>'+v+'</option>';}).join('');
+  d.innerHTML='<div class="gfn">Huésped #'+n+(n===1?' — Responsable':'')+
+    ' <button class="btn btn-d btn-sm" style="padding:2px 7px;font-size:10px;position:absolute;right:10px;top:10px" onclick="delManGF('+n+')">✕</button></div>'+
+    '<div class="r2"><div class="fg"><label>Nombres</label><input id="mn'+n+'" value="'+(g?g.nombres||g.name||'':'')+'" placeholder="Nombres" oninput="updManFQ()"></div>'+
+    '<div class="fg"><label>Apellidos</label><input id="ma'+n+'" value="'+(g?g.apellidos||'':'')+'" placeholder="Apellidos" oninput="updManFQ()"></div></div>'+
+    '<div class="r3">'+
+    '<div class="fg"><label>Tipo documento</label><select id="mtd'+n+'" onchange="toggleManDoc('+n+')"><option value="cedula"'+((!g||!g.tipoDoc||g.tipoDoc==='cedula')?' selected':'')+'>Cédula EC</option><option value="pasaporte"'+(g&&g.tipoDoc==='pasaporte'?' selected':'')+'>Pasaporte</option></select></div>'+
+    '<div class="fg"><label>Nro. Documento</label><input id="mc'+n+'" value="'+(g?g.cedula||g.doc||'':'')+'" placeholder="1234567890" oninput="validateManCed('+n+')" onblur="validateManCed('+n+')"></div>'+
+    '<div class="fg"><label>Edad</label><input type="number" id="me'+n+'" value="'+(g?g.edad||'':'')+'" placeholder="30" min="0" max="120"></div>'+
+    '</div>'+
+    '<div id="mc'+n+'-err" style="font-size:10px;color:var(--re);margin:-6px 0 6px;min-height:14px"></div>'+
+    '<div class="r2">'+
+    '<div class="fg"><label>Sexo</label><select id="ms'+n+'"><option value="">—</option>'+
+      ['Masculino','Femenino','Otro'].map(function(v){return '<option'+(g&&g.sexo===v?' selected':'')+'>'+v+'</option>';}).join('')+
+    '</select></div>'+
+    '<div class="fg"><label>Nacionalidad</label><select id="mnat'+n+'"><option value="">—</option>'+nacOpts+'</select></div>'+
+    '</div>'+
+    '<div class="fg"><label>Observaciones</label><input id="mob'+n+'" value="'+(g&&g.obs?g.obs:'')+'" placeholder="Opcional..."></div>';
+  document.getElementById('man-gfc').appendChild(d);_mgf.push(n);updManFQ();
+}
+function toggleManDoc(n){
+  var sel=document.getElementById('mtd'+n);
+  var inp=document.getElementById('mc'+n);
+  if(!sel||!inp)return;
+  if(sel.value==='cedula'){inp.placeholder='1234567890';inp.maxLength=10;}
+  else{inp.placeholder='Pasaporte';inp.maxLength=20;}
+  validateManCed(n);
+}
+function validateManCed(n){
+  var sel=document.getElementById('mtd'+n);
+  var inp=document.getElementById('mc'+n);
+  var errEl=document.getElementById('mc'+n+'-err');
+  if(!sel||!inp||!errEl)return;
+  var val=(inp.value||'').trim();
+  if(!val){errEl.textContent='';return;}
+  if(sel.value==='pasaporte'){errEl.textContent='';return;}
+  var res=validarCedulaEC(val);
+  if(res===true){errEl.textContent='✅ Válida';errEl.style.color='var(--gr)';}
+  else{errEl.textContent='❌ '+res;errEl.style.color='var(--re)';}
+}
+function delManGF(n){
+  if(_mgf.length<=1){toast('Debe haber al menos un huésped','err');return;}
+  var e=document.getElementById('mgfr'+n);if(e)e.remove();
+  _mgf=_mgf.filter(function(x){return x!==n;});updManFQ();
+}
+function updManFQ(){
+  var sel=document.getElementById('man-fq'),cur=sel?sel.value:'';
+  if(!sel)return;
+  sel.innerHTML='<option value="">Selecciona...</option>';
+  _mgf.forEach(function(n){
+    var nom=(document.getElementById('mn'+n)||{}).value||'';
+    var ape=(document.getElementById('ma'+n)||{}).value||'';
+    var o=document.createElement('option');o.value=n;o.textContent=(nom+' '+ape).trim()||'#'+n;
+    sel.appendChild(o);
+  });
+  if(cur)sel.value=cur;
+}
+function manNext1(){
+  _manStayId=document.getElementById('man-stay-sel').value;
+  if(!_manStayId){toast('Selecciona una estadía','err');return;}
+  var ok=true;
+  _mgf.forEach(function(n){
+    if(!((document.getElementById('mn'+n)||{}).value)||!((document.getElementById('ma'+n)||{}).value)||!((document.getElementById('mc'+n)||{}).value))ok=false;
+  });
+  if(!ok){toast('Completa nombres, apellidos y cédula','err');return;}
+  updManFQ();manGoStep(2);
+}
+function manNext2(){
+  var s=_db.stays.find(function(x){return x.id===_manStayId;});
+  var guests=[];
+  _mgf.forEach(function(n){
+    guests.push({nombres:(document.getElementById('mn'+n)||{}).value||'',
+      apellidos:(document.getElementById('ma'+n)||{}).value||'',
+      cedula:(document.getElementById('mc'+n)||{}).value||'',
+      edad:(document.getElementById('me'+n)||{}).value||'',
+      sexo:(document.getElementById('ms'+n)||{}).value||'',
+      obs:(document.getElementById('mob'+n)||{}).value||''});
+  });
+  var fq=document.getElementById('man-fq').value;
+  var fg=fq?guests[parseInt(fq)-1]:guests[0];
+  document.getElementById('man-summary').innerHTML=
+    '<strong>Estadía:</strong> '+(s?s.label:'—')+'<br><br>'+
+    '<strong>Huéspedes ('+guests.length+'):</strong><br>'+
+    guests.map(function(g,i){return (i+1)+'. '+g.nombres+' '+g.apellidos+' · '+g.cedula+(g.obs?' · '+g.obs:'');}).join('<br>')+
+    '<br><br><strong>Facturación:</strong><br>'+
+    'A nombre de: '+(fg?fg.nombres+' '+fg.apellidos:'')+'<br>'+
+    'RUC: '+document.getElementById('man-ruc').value+'<br>'+
+    'Dir: '+document.getElementById('man-dir').value;
+  manGoStep(3);
+}
+function saveManual(){
+  var sid=document.getElementById('man-stay-sel').value;
+  if(!sid){toast('Selecciona la estadía','err');return;}
+  var stay=_db.stays.find(function(x){return x.id===sid;});
+  if(!stay){toast('Estadía no encontrada','err');return;}
+  // Read guests
+  var guests=[];
+  for(var j=0;j<_mgf.length;j++){
+    var n=_mgf[j];
+    var nom=(document.getElementById('mn'+n)||{}).value||'';
+    var ape=(document.getElementById('ma'+n)||{}).value||'';
+    var tipoDoc=((document.getElementById('mtd'+n)||{}).value)||'cedula';
+    var ced=(document.getElementById('mc'+n)||{}).value||'';
+    var edad=(document.getElementById('me'+n)||{}).value||'';
+    var sexo=((document.getElementById('ms'+n)||{}).value)||'';
+    var nac=((document.getElementById('mnat'+n)||{}).value)||'';
+    var obs=(document.getElementById('mob'+n)||{}).value||'';
+    if(!nom&&!ape&&!ced)continue;
+    // Validate cedula if tipo is cedula
+    if(tipoDoc==='cedula'&&ced){
+      var cedRes=validarCedulaEC(ced);
+      if(cedRes!==true){toast('Huésped '+(j+1)+': '+cedRes,'err');return;}
+    }
+    guests.push({
+      nombres:nom,apellidos:ape,name:(nom+' '+ape).trim(),
+      tipoDoc:tipoDoc,cedula:ced,doc:ced,
+      edad:edad,sexo:sexo,nacionalidad:nac,obs:obs
+    });
+  }
+  if(!guests.length){toast('Agrega al menos un huésped','err');return;}
+  // Read billing
+  var fq=document.getElementById('man-fq').value;
+  var dir=document.getElementById('man-dir').value;
+  var ruc=document.getElementById('man-ruc').value;
+  var tel=document.getElementById('man-tel').value;
+  var email=document.getElementById('man-email').value;
+  stay.guests=guests;
+  if(fq||dir||ruc){stay.facturacion={nombre:fq,dir:dir,ruc:ruc,tel:tel,email:email};}
+  stay.guestConfirmed=true;
+  stay.guestLocked=false;
+  _db.hist.unshift({tipo:'manual',stay:stay.label,fecha:now(),detalle:'Registro manual: '+guests.length+' huéspedes'});
+  dbSave(function(e){
+    if(!e){closeOv('ov-manual');renderStays();toast('✅ Registro guardado','ok');}
+    else{toast('Error al guardar','err');}
+  });
+}
+
+// ── HISTORIAL ─────────────────────────────────────────────────────
+function openHist(){renderHist();openOv('ov-hist');}
+function renderHist(){
+  var c=document.getElementById('hlist');
+  if(!_db.hist.length){c.innerHTML='<div class="empty"><div style="font-size:36px">📭</div><p>Sin registros</p></div>';return;}
+  var lbl={create:'🏠 Nueva estadía',checkin:'✅ Check-in',edit:'✏️ Edición',checkout:'🚪 Check-out',manual:'✍️ Manual'};
+  var bc={create:'rgba(108,99,255,.2)',checkin:'rgba(56,224,123,.2)',edit:'rgba(255,209,102,.2)',checkout:'rgba(255,71,87,.2)',manual:'rgba(255,159,67,.2)'};
+  c.innerHTML=_db.hist.map(function(h){
+    var gr=h.guests&&h.guests.length?'<div style="font-size:11px;color:var(--mu);margin-top:4px">👥 '+h.guests.join(' · ')+'</div>':'';
+    var fr=h.facturacion&&h.facturacion.nombre?'<div style="font-size:11px;color:var(--mu);margin-top:2px">🧾 '+h.facturacion.nombre+' · '+h.facturacion.ruc+'</div>':'';
+    return '<div style="background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px 14px">'+
+      '<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap">'+
+        '<span style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;background:'+(bc[h.tipo]||'rgba(108,99,255,.2)')+';color:var(--tx)">'+(lbl[h.tipo]||h.tipo)+'</span>'+
+        '<span style="font-size:13px;font-weight:700;flex:1">'+(h.stay||'—')+'</span>'+
+        '<span style="font-size:11px;color:var(--mu);font-family:monospace">'+h.fecha+'</span>'+
+      '</div>'+
+      '<div style="font-size:11px;color:var(--mu)">'+h.detalle+'</div>'+gr+fr+
+      (h.policyAccepted?'<div style="font-size:10px;color:var(--gr);margin-top:4px">✓ LOPDP aceptada</div>':'')+
+    '</div>';
+  }).join('');
+}
+
+// ── EXCEL ─────────────────────────────────────────────────────────
+function buildRows(list){
+  var rows=[['Estadía','Clave','Entrada','Salida','Activa','#','Nombres','Apellidos','Cédula','Edad','Sexo','Observaciones','Factura nombre','RUC','Dirección','Teléfono','Email','LOPDP','Fecha LOPDP']];
+  list.forEach(function(s){
+    if(!s.guests||!s.guests.length){
+      rows.push([s.label,s.code,s.checkin||'',s.checkout||'',s.active?'Sí':'No','','','','','','','','','','','','',s.policyAccepted?'Sí':'No',s.policyDate||'']);
+    } else {
+      s.guests.forEach(function(g,i){
+        var f=s.facturacion||{};
+        rows.push([s.label,s.code,s.checkin||'',s.checkout||'',s.active?'Sí':'No',i+1,g.nombres,g.apellidos,g.cedula,g.edad,g.sexo,g.obs||'',f.nombre||'',f.ruc||'',f.direccion||'',f.telefono||'',f.email||'',s.policyAccepted?'Sí':'No',s.policyDate||'']);
+      });
+    }
+  });
+  return rows;
+}
+function dlCSV(rows,name){
+  var lines=rows.map(function(r){return r.map(function(c){var s=String(c==null?'':c);return'"'+s.split('"').join('""')+'"';}).join(',');});
+  var blob=new Blob(['﻿'+lines.join('\r\
+')],{type:'text/csv;charset=utf-8;'});
+  var url=URL.createObjectURL(blob);var a=document.createElement('a');
+  a.href=url;a.download=name;a.style.display='none';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);
+}
+function dlAll(){dlCSV(buildRows(_db.stays),'Huespedes_TODOS.csv');toast('Descargado','ok');}
+function dlMes(){
+  var mes=parseInt(document.getElementById('dl-mes').value);
+  var anio=parseInt(document.getElementById('dl-anio').value);
+  if(!mes||!anio){toast('Selecciona mes y año','err');return;}
+  var meses=['','Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  var fil=_db.stays.filter(function(s){if(!s.checkin)return false;var d=new Date(s.checkin);return d.getFullYear()===anio&&(d.getMonth()+1)===mes;});
+  if(!fil.length){toast('Sin estadías en ese mes','warn');return;}
+  dlCSV(buildRows(fil),'Huespedes_'+meses[mes]+'_'+anio+'.csv');toast('Descargado','ok');
+}
+function dlAnio(){
+  var anio=parseInt(document.getElementById('dl-anio2').value);
+  if(!anio){toast('Ingresa el año','err');return;}
+  var fil=_db.stays.filter(function(s){if(!s.checkin)return false;return new Date(s.checkin).getFullYear()===anio;});
+  if(!fil.length){toast('Sin estadías en ese año','warn');return;}
+  dlCSV(buildRows(fil),'Huespedes_Anio_'+anio+'.csv');toast('Descargado','ok');
+}
+function dlReserva(id){
+  var s=_db.stays.find(function(x){return x.id===id;});if(!s)return;
+  dlCSV(buildRows([s]),'Huespedes_'+s.label.replace(/[^a-zA-Z0-9]/g,'_')+'.csv');toast('Descargado','ok');
+}
+
+// ── UTILS ─────────────────────────────────────────────────────────
+function now(){return new Date().toLocaleString('es-EC',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});}
+function toast(msg,type){var t=document.getElementById('toast');t.textContent=msg;t.className='toast '+(type||'ok')+' show';setTimeout(function(){t.classList.remove('show');},3000);}
+function openOv(id){document.getElementById(id).classList.add('open');}
+function closeOv(id){document.getElementById(id).classList.remove('open');}
+
+// ── EVENTS ────────────────────────────────────────────────────────
+function setupAll(){
+  // Login
+  document.getElementById('btn-logout').addEventListener('click',doLogout);
+  // Admin panel
+  document.getElementById('btn-gen').addEventListener('click',genCode);
+  document.getElementById('btn-create').addEventListener('click',createStay);
+  document.getElementById('btn-manual').addEventListener('click',function(){openManual(null);});
+  document.getElementById('btn-detail').addEventListener('click',function(){
+    // Show all active stays for admin to pick
+    toast('Toca "Ver/Editar" en la tarjeta de la estadía','warn');
+  });
+  document.getElementById('btn-hist').addEventListener('click',openHist);
+  document.getElementById('btn-dl').addEventListener('click',function(){
+    document.getElementById('dl-anio').value=new Date().getFullYear();
+    document.getElementById('dl-anio2').value=new Date().getFullYear();
+    openOv('ov-dl');
+  });
+  // Stay cards delegation
+  document.getElementById('sc').addEventListener('click',function(e){
+    var b=e.target.closest('[data-act]');if(!b)return;
+    var act=b.dataset.act,id=b.dataset.id;
+    if(act==='det')openDetail(id);
+    else if(act==='out')doCheckOut(id);
+    else if(act==='code'){var s=_db.stays.find(function(x){return x.id===id;});if(s)showCodeModal(s);}
+    else if(act==='del')delStay(id);
+    else if(act==='reg')openReg(id);
+    else if(act==='confirm')confirmStay(id);
+    else if(act==='print')printStay(id);
+    else if(act==='unlock')unlockGuestForm(id);
+  });
+  // Guest welcome
+  document.getElementById('btn-guest-reg').addEventListener('click',function(){
+    if(_guestStay){var s=_db.stays.find(function(x){return x.code===_guestStay.code;});openReg(s?s.id:null);}
+  });
+  // Reg modal
+  document.getElementById('btn-addg').addEventListener('click',addGF);
+  document.getElementById('btn-next1').addEventListener('click',nextStep1);
+  document.getElementById('btn-next2').addEventListener('click',nextStep2);
+  document.getElementById('btn-back2').addEventListener('click',function(){goStep(1);});
+  document.getElementById('btn-back3').addEventListener('click',function(){goStep(2);});
+  document.getElementById('acb').addEventListener('change',chkBtn);
+  document.getElementById('btn-submit').addEventListener('click',submitReg);
+  document.getElementById('btn-cancel-reg').addEventListener('click',function(){closeOv('ov-reg');});
+  // Detail modal
+  document.getElementById('det-btn-addg').addEventListener('click',addDetGuest);
+  document.getElementById('det-btn-xl').addEventListener('click',function(){dlReserva(_detId);});
+  document.getElementById('det-save-fact').addEventListener('click',saveDetFact);
+  document.getElementById('det-close').addEventListener('click',function(){closeOv('ov-detail');});
+  document.getElementById('ng-save').addEventListener('click',saveNewDetGuest);
+  document.getElementById('ng-cancel').addEventListener('click',function(){document.getElementById('det-new-form').style.display='none';});
+  // Manual modal
+  document.getElementById('man-addg').addEventListener('click',function(){addManGF(null);});
+  document.getElementById('man-next1').addEventListener('click',manNext1);
+  document.getElementById('man-next2').addEventListener('click',manNext2);
+  document.getElementById('man-back2').addEventListener('click',function(){manGoStep(1);});
+  document.getElementById('man-back3').addEventListener('click',function(){manGoStep(2);});
+  document.getElementById('man-save').addEventListener('click',saveManual);
+  document.getElementById('man-cancel').addEventListener('click',function(){closeOv('ov-manual');});
+  // Hist
+  document.getElementById('hist-close').addEventListener('click',function(){closeOv('ov-hist');});
+  // Download
+  document.getElementById('dl-all').addEventListener('click',dlAll);
+  document.getElementById('dl-mes-btn').addEventListener('click',dlMes);
+  document.getElementById('dl-anio-btn').addEventListener('click',dlAnio);
+  document.getElementById('dl-close').addEventListener('click',function(){closeOv('ov-dl');});
+  // Code modal
+  document.getElementById('btn-copy-link').addEventListener('click',function(){
+    var inp=document.getElementById('guest-link');inp.select();try{document.execCommand('copy');}catch(e){}toast('Link copiado','ok');
+  });
+  document.getElementById('code-close').addEventListener('click',function(){closeOv('ov-code');});
+  // Close overlays on backdrop click
+  document.querySelectorAll('.ov').forEach(function(o){
+    o.addEventListener('click',function(e){if(e.target===o)o.classList.remove('open');});
+  });
+}
+
+document.addEventListener('DOMContentLoaded',function(){
+  setupAll();
+});
+
+function showGuestForm(stay){
+  var hdr=document.getElementById('header');if(hdr)hdr.style.display='none';
+  var ap=document.getElementById('apanel');if(ap)ap.style.display='none';
+  var st=document.getElementById('stats');if(st)st.style.display='none';
+  var sc=document.getElementById('sc');if(sc)sc.style.display='none';
+  var gw=document.getElementById('guest-welcome');if(gw)gw.style.display='none';
+  // Always rebuild to reflect current lock state from Firebase
+  var existingPanel=document.getElementById('guest-form-panel');
+  if(existingPanel)existingPanel.remove();
+  var checkin=stay.checkin?(stay.checkin.split('T')[0]):'';
+  var checkout=stay.checkout?(stay.checkout.split('T')[0]):'';
+  var nights='';
+  if(checkin&&checkout){
+    var d1=new Date(checkin),d2=new Date(checkout);
+    nights=Math.round((d2-d1)/(1000*60*60*24))+' noches';
+  }
+  var locked=stay.guestLocked===true;
+  var confirmed=stay.guestConfirmed===true;
+  var gs=stay.guests&&stay.guests.length?stay.guests:[{name:window._guestNombre||'',doc:'',tel:'',email:''}];
+  var max=stay.maxGuests||gs.length||1;
+  while(gs.length<max)gs.push({});
+  var dis=locked?'disabled':'';
+  var nacs=['Ecuador','Colombia','Perú','Venezuela','Argentina','Chile','Brasil','Bolivia','Paraguay','Uruguay','México','España','Estados Unidos','Otro'];
+
+  var gHtml='';
+  gs.forEach(function(g,i){
+    var isMain=(i===0);
+    var tipoDoc=g.tipoDoc||'cedula';
+    var nacOpts=nacs.map(function(v){return '<option'+(g.nacionalidad===v?' selected':'')+'>'+v+'</option>';}).join('');
+    gHtml+='<div style="background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:10px">';
+    gHtml+='<div style="font-size:12px;font-weight:700;color:var(--ac);margin-bottom:10px">'+(isMain?'👤 Huésped principal':'👤 Acompañante '+(i+1))+'</div>';
+    gHtml+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">';
+    gHtml+='<div style="grid-column:1/-1"><label style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px">Nombre completo *</label>';
+    gHtml+='<input id="gf-name-'+i+'" value="'+(g.name||((g.nombres||'')+' '+(g.apellidos||'')).trim()||'')+'" placeholder="Nombre y apellido" style="width:100%" '+dis+' oninput="updateBillOption('+i+')"></div>';
+    gHtml+='<div><label style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px">Tipo documento</label>';
+    gHtml+='<select id="gf-tdoc-'+i+'" style="width:100%" '+dis+' onchange="toggleGuestDoc('+i+')">';
+    gHtml+='<option value="cedula"'+(tipoDoc==='cedula'?' selected':'')+'>Cédula EC</option>';
+    gHtml+='<option value="pasaporte"'+(tipoDoc==='pasaporte'?' selected':'')+'>Pasaporte</option>';
+    gHtml+='</select></div>';
+    gHtml+='<div><label style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px">Nro. Documento *</label>';
+    gHtml+='<input id="gf-doc-'+i+'" value="'+(g.doc||g.cedula||'')+'" placeholder="1234567890" style="width:100%" '+dis+' oninput="validateGuestDoc('+i+')" onblur="validateGuestDoc('+i+')">';
+    gHtml+='<div id="gf-doc-err-'+i+'" style="font-size:10px;min-height:14px;margin-top:2px"></div></div>';
+    gHtml+='<div><label style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px">Edad</label>';
+    gHtml+='<input id="gf-edad-'+i+'" type="number" value="'+(g.edad||'')+'" placeholder="30" min="0" max="120" style="width:100%" '+dis+'></div>';
+    gHtml+='<div><label style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px">Sexo</label>';
+    gHtml+='<select id="gf-sexo-'+i+'" style="width:100%" '+dis+'><option value="">—</option>';
+    gHtml+=["Masculino","Femenino","Otro"].map(function(v){return '<option'+(g.sexo===v?' selected':'')+'>'+v+'</option>';}).join('');
+    gHtml+='</select></div>';
+    gHtml+='<div style="grid-column:1/-1"><label style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px">Nacionalidad</label>';
+    gHtml+='<select id="gf-nac-'+i+'" style="width:100%" '+dis+'><option value="">—</option>'+nacOpts+'</select></div>';
+    if(isMain){
+      gHtml+='<div style="grid-column:1/-1"><label style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px">Teléfono</label>';
+      gHtml+='<input id="gf-tel-'+i+'" value="'+(g.tel||'')+'" placeholder="0998..." style="width:100%" '+dis+'></div>';
+      gHtml+='<div style="grid-column:1/-1"><label style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px">Email *</label>';
+      gHtml+='<input id="gf-email-0" type="email" value="'+(g.email||'')+'" placeholder="correo@ejemplo.com" style="width:100%" '+dis+'></div>';
+    } else {
+      gHtml+='<input type="hidden" id="gf-tel-'+i+'" value="'+(g.tel||'')+'">';
+      gHtml+='<input type="hidden" id="gf-email-'+i+'" value="'+(g.email||'')+'">';
+    }
+    gHtml+='<div style="grid-column:1/-1"><label style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px">Observaciones (opcional)</label>';
+    gHtml+='<input id="gf-obs-'+i+'" value="'+(g.obs||'')+'" placeholder="Alergias, necesidades especiales..." style="width:100%" '+dis+'></div>';
+    gHtml+='</div></div>';
+  });
+  // Billing section
+  var f=stay.facturacion||{};
+  // Build guest options for billing selector
+  var guestBillOpts='<option value="">— Otro (ingresar manualmente) —</option>';
+  gs.forEach(function(g,gi){
+    var gname=g.name||((g.nombres||'')+' '+(g.apellidos||'')).trim();
+    var label=gname||(gi===0?'Huésped principal':'Acompañante '+gi);
+    guestBillOpts+='<option value="'+gi+'" id="bill-opt-'+gi+'">'+label+'</option>';
+  });
+  var billingHtml='<div style="background:var(--s);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px">';
+  billingHtml+='<div style="font-weight:700;margin-bottom:12px;color:var(--tx)">🧾 Datos de facturación</div>';
+  billingHtml+='<div style="margin-bottom:12px"><label style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px">Facturar a nombre de un huésped</label>';
+  billingHtml+='<select id="gf-bill-guest" onchange="fillBillFromGuest()" style="width:100%" '+dis+'>'+guestBillOpts+'</select></div>';
+  billingHtml+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">';
+  billingHtml+='<div style="grid-column:1/-1"><label style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px">Nombre completo / Razón social *</label>';
+  billingHtml+='<input id="gf-fnombre" value="'+(f.nombre||'')+'" placeholder="Nombre o razón social" style="width:100%" '+dis+'></div>';
+  billingHtml+='<div><label style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px">RUC / Cédula *</label>';
+  billingHtml+='<input id="gf-fruc" value="'+(f.ruc||'')+'" placeholder="10 o 13 dígitos" style="width:100%" '+dis+' oninput="validateBillingDoc()" onblur="validateBillingDoc()">';
+  billingHtml+='<div id="gf-fruc-err" style="font-size:10px;min-height:14px;margin-top:2px"></div></div>';
+  billingHtml+='<div><label style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px">Teléfono</label>';
+  billingHtml+='<input id="gf-ftel" value="'+(f.tel||'')+'" placeholder="0998..." style="width:100%" '+dis+'></div>';
+  billingHtml+='<div style="grid-column:1/-1"><label style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px">Email</label>';
+  billingHtml+='<input id="gf-femail" type="email" value="'+(f.email||'')+'" placeholder="correo@..." style="width:100%" '+dis+'></div>';
+  billingHtml+='<div style="grid-column:1/-1"><label style="font-size:11px;color:var(--mu);display:block;margin-bottom:4px">Dirección</label>';
+  billingHtml+='<input id="gf-fdir" value="'+(f.dir||'')+'" placeholder="Dirección completa" style="width:100%" '+dis+'></div>';
+  billingHtml+='</div></div>';
+
+  // Legal policy
+  var policyHtml='<div style="background:rgba(108,99,255,.07);border:1px solid rgba(108,99,255,.3);border-radius:12px;padding:16px;margin-bottom:14px;font-size:12px;line-height:1.6;color:var(--mu)">';
+  policyHtml+='<div style="font-weight:700;color:var(--ac);margin-bottom:10px;font-size:13px">📋 Políticas y compromisos del alojamiento</div>';
+  policyHtml+='<div style="margin-bottom:10px"><b style="color:var(--tx)">🔒 Protección de datos personales (LOPDP)</b><br>';
+  policyHtml+='Sus datos serán tratados conforme a la Ley Orgánica de Protección de Datos Personales del Ecuador (LOPDP, Registro Oficial Suplemento 459 del 26 de mayo de 2021) y su Reglamento. Como titular tiene derecho a: acceder, rectificar, cancelar y oponerse al tratamiento de sus datos (derechos ARCO). Los datos serán usados exclusivamente para la gestión de su estadía en CasaBecas y no serán compartidos con terceros sin su consentimiento expreso, salvo obligación legal.</div>';
+  policyHtml+='<div style="margin-bottom:10px"><b style="color:var(--tx)">🏠 Responsabilidad del huésped</b><br>';
+  policyHtml+='Al confirmar su estadía, el huésped principal actúa como responsable de todos los integrantes del grupo. Se compromete a hacer uso responsable del alojamiento, respetando las normas de convivencia y las <a href="https://www.airbnb.com/help/article/2908" target="_blank" style="color:var(--ac)">Políticas de la Casa en Airbnb</a>.</div>';
+  policyHtml+='<div style="margin-bottom:10px"><b style="color:var(--tx)">⚠️ Daños y perjuicios</b><br>';
+  policyHtml+='En caso de daños al alojamiento, instalaciones o bienes del anfitrión, el huésped responsable se compromete a cubrir los costos de reparación o reposición. Airbnb cuenta con el programa AirCover for Hosts para estos casos. Lo anterior sin perjuicio de las acciones legales que correspondan según la legislación ecuatoriana (Código Civil, arts. 2184 y ss.).</div>';
+  policyHtml+='<div style="margin-bottom:10px"><b style="color:var(--tx)">📜 Normas de la casa</b><br>';
+  policyHtml+='• No se permite fumar dentro del alojamiento<br>';
+  policyHtml+='• No se permiten bebidas alcohólicas dentro del alojamiento sin autorización previa de la administración<br>';
+  policyHtml+='• No se permiten fiestas, eventos o reuniones sin autorización previa de la administración<br>';
+  policyHtml+='• <b>Horario de silencio: 02:00 – 07:00</b><br>';
+  policyHtml+='• El número máximo de huéspedes es el indicado en la reserva<br>';
+  policyHtml+='• Revise las políticas completas de la casa en <a href="https://www.airbnb.com/rooms/" target="_blank" style="color:var(--ac)">Airbnb</a></div>';
+  policyHtml+='<div style="display:flex;align-items:flex-start;gap:10px;margin-top:12px;padding:12px;background:rgba(56,224,123,.08);border:1px solid var(--gr);border-radius:8px">';
+  policyHtml+='<input type="checkbox" id="gf-policy" style="margin-top:3px;flex-shrink:0;width:16px;height:16px" '+dis+'>';
+  policyHtml+='<label for="gf-policy" style="font-size:12px;color:var(--tx);cursor:pointer"><b>Declaro que he leído y acepto</b> las políticas del alojamiento, la Ley de Protección de Datos del Ecuador (LOPDP), y me comprometo a hacer un uso responsable del alojamiento y a responder económicamente por cualquier daño que yo o mi grupo pudiera ocasionar.</label>';
+  policyHtml+='</div></div>';
+
+
+  var adminConfirmed=stay.guestConfirmed===true&&stay.guestLocked===true&&stay.adminConfirmed===true;
+  var statusBanner='';
+  if(adminConfirmed){
+    statusBanner='<div style="background:rgba(56,224,123,.15);border:2px solid var(--gr);border-radius:12px;padding:16px;margin-bottom:14px;text-align:center">';
+    statusBanner+='<div style="font-size:28px;margin-bottom:6px">✅</div>';
+    statusBanner+='<div style="font-weight:700;font-size:16px;color:var(--gr);margin-bottom:4px">Estadía Confirmada</div>';
+    statusBanner+='<div style="font-size:12px;color:var(--mu)">El administrador ha confirmado tu reserva. Tus datos están registrados correctamente.</div>';
+    statusBanner+='</div>';
+  } else if(locked){
+    statusBanner=(function(){
+    var conf=stay.adminConfirmed;
+    var badge='<span style="display:inline-block;margin-top:8px;padding:6px 16px;border-radius:20px;font-weight:700;font-size:12px;'+(conf?'background:rgba(56,224,123,.2);color:var(--gr);border:1px solid var(--gr)':'background:rgba(122,127,153,.15);color:var(--mu);border:1px solid var(--bd)')+'">'+(conf?'✅ Reserva Confirmada':'⏳ Pendiente de confirmación')+'</span>';
+    return '<div style="background:rgba(255,159,67,.15);border:1px solid var(--or);border-radius:10px;padding:14px;margin-bottom:14px;font-size:13px;color:var(--or);text-align:center">🔒 <b>Datos enviados y en revisión.</b><br>Cuando el administrador confirme tu reserva lo verás aquí.<br>Si necesitas corregir algo, solicítalo al administrador.<br>'+badge+'</div>';
+  })()
+  } else if(confirmed){
+    statusBanner='<div style="background:rgba(56,224,123,.1);border:1px solid var(--gr);border-radius:10px;padding:12px;margin-bottom:14px;font-size:13px;color:var(--gr);text-align:center">✏️ El administrador habilitó la edición. Corrige y vuelve a enviar.</div>';
+  }
+  var submitBtn=locked?
+    '<button disabled style="width:100%;background:var(--s2);color:var(--mu);border:1px solid var(--bd);border-radius:12px;padding:16px;font-size:15px;font-weight:700;cursor:not-allowed">🔒 Datos bloqueados - Para editar solicítalo al administrador</button>':
+    '<button id="gf-submit-btn" onclick="saveGuestForm()" style="width:100%;background:var(--ac);color:#fff;border:none;border-radius:12px;padding:16px;font-size:16px;font-weight:700;cursor:pointer">✅ Confirmar y enviar datos</button>';
+
+  var panel=document.createElement('div');
+  panel.id='guest-form-panel';
+  panel.style.cssText='max-width:580px;margin:0 auto;padding:16px;';
+  panel.innerHTML=
+    '<div style="background:var(--s);border:1px solid var(--bd);border-radius:14px;padding:20px;margin-bottom:14px;text-align:center">'
+    +'<div style="font-size:32px;margin-bottom:8px">🏠</div>'
+    +'<div style="font-weight:700;font-size:18px;color:var(--tx);margin-bottom:4px">'+stay.label+'</div>'
+    +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px;text-align:center">'
+    +'<div style="background:var(--bg);border-radius:8px;padding:8px"><div style="font-size:10px;color:var(--mu);margin-bottom:2px">CHECK-IN</div><div style="font-weight:700;font-size:13px">'+checkin+'</div></div>'
+    +'<div style="background:var(--bg);border-radius:8px;padding:8px"><div style="font-size:10px;color:var(--mu);margin-bottom:2px">CHECK-OUT</div><div style="font-weight:700;font-size:13px">'+checkout+'</div></div>'
+    +'<div style="background:var(--bg);border-radius:8px;padding:8px"><div style="font-size:10px;color:var(--mu);margin-bottom:2px">DURACIÓN</div><div style="font-weight:700;font-size:13px;color:var(--ac)">'+nights+'</div></div>'
+    +'</div></div>'
+    +statusBanner
+    +'<div style="background:var(--s);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px">'
+    +'<div style="font-weight:700;margin-bottom:12px;color:var(--tx)">📋 Datos de los huéspedes</div>'
+    +gHtml+'</div>'
+    +'<div style="background:var(--s);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px">'
+    +'<div style="font-weight:700;margin-bottom:12px;color:var(--tx)">🗒 Observaciones generales</div>'
+    +'<textarea id="gf-obs-general" rows="2" placeholder="Hora de llegada, peticiones especiales..." style="width:100%" '+dis+'>'+(stay.obs||'')+'</textarea>'
+    +'</div>'
+    +billingHtml
+    +policyHtml
+    +'<div id="guest-msg" style="min-height:28px;margin-bottom:10px;font-size:14px;text-align:center;font-weight:600"></div>'
+    +submitBtn
+    +'<div style="text-align:center;margin-top:14px;font-size:11px;color:var(--mu)">🔒 Tus datos son privados · CasaBecas · LOPDP Ecuador</div>';
+  document.getElementById('scr-app').appendChild(panel);
+}
+
+function saveGuestForm(){
+  if(!_guestStay)return;
+  var stay=_db.stays.find(function(x){return x.id===_guestStay.id;});
+  if(!stay){toast('Error: estadía no encontrada','err');return;}
+  if(stay.guestLocked){toast('Los datos están bloqueados','err');return;}
+  var msg=document.getElementById('guest-msg');
+  msg.textContent='';
+
+  // Check policy accepted
+  var policy=document.getElementById('gf-policy');
+  if(policy&&!policy.checked){
+    msg.textContent='❌ Debes aceptar las políticas del alojamiento';
+    msg.style.color='var(--re)';return;
+  }
+
+  // Collect guests
+  var guests=[];
+  var i=0;var hasError=false;
+  while(document.getElementById('gf-name-'+i)!==null){
+    var nameEl=document.getElementById('gf-name-'+i);
+    var tdocEl=document.getElementById('gf-tdoc-'+i);
+    var docEl=document.getElementById('gf-doc-'+i);
+    var edadEl=document.getElementById('gf-edad-'+i);
+    var sexoEl=document.getElementById('gf-sexo-'+i);
+    var nacEl=document.getElementById('gf-nac-'+i);
+    var obsEl=document.getElementById('gf-obs-'+i);
+    var telEl=document.getElementById('gf-tel-'+i);
+    var emailEl=document.getElementById('gf-email-'+i);
+    var name=(nameEl?nameEl.value||'':'').trim();
+    var tipoDoc=(tdocEl?tdocEl.value:'cedula');
+    var doc=(docEl?docEl.value||'':'').trim();
+    var edad=(edadEl?edadEl.value||'':'').trim();
+    var sexo=(sexoEl?sexoEl.value||'':'');
+    var nac=(nacEl?nacEl.value||'':'');
+    var obs=(obsEl?obsEl.value||'':'').trim();
+    var tel=(telEl?telEl.value||'':'').trim();
+    var email=(emailEl?emailEl.value||'':'').trim();
+    if(i>0&&!name&&!doc){i++;continue;}
+    if(!name){msg.textContent='❌ Ingresa el nombre del huésped '+(i+1);msg.style.color='var(--re)';hasError=true;break;}
+    if(!doc){msg.textContent='❌ Ingresa el documento del huésped '+(i+1);msg.style.color='var(--re)';hasError=true;break;}
+    if(tipoDoc==='cedula'){
+      var cedRes=validarCedulaEC(doc);
+      if(cedRes!==true){msg.textContent='❌ Huésped '+(i+1)+': '+cedRes;msg.style.color='var(--re)';hasError=true;break;}
+    }
+    if(i===0&&!email){msg.textContent='❌ Ingresa el email del huésped principal';msg.style.color='var(--re)';hasError=true;break;}
+    guests.push({name:name,nombres:name,apellidos:'',tipoDoc:tipoDoc,doc:doc,cedula:doc,edad:edad,sexo:sexo,nacionalidad:nac,obs:obs,tel:tel,email:email});
+    i++;
+  }
+  if(hasError)return;
+  if(!guests.length){msg.textContent='❌ Ingresa al menos los datos del huésped principal';msg.style.color='var(--re)';return;}
+
+  msg.textContent='Enviando...';msg.style.color='var(--mu)';
+  var btn=document.getElementById('gf-submit-btn');
+  if(btn)btn.disabled=true;
+
+  stay.guests=guests;
+  // General obs
+  var obsGen=document.getElementById('gf-obs-general');
+  if(obsGen)stay.obs=obsGen.value.trim();
+  // Billing
+  var fnombre=(document.getElementById('gf-fnombre')||{}).value||'';
+  var fruc=(document.getElementById('gf-fruc')||{}).value||'';
+  var ftel=(document.getElementById('gf-ftel')||{}).value||'';
+  var femail=(document.getElementById('gf-femail')||{}).value||'';
+  var fdir=(document.getElementById('gf-fdir')||{}).value||'';
+  if(fnombre||fruc)stay.facturacion={nombre:fnombre,ruc:fruc,tel:ftel,email:femail,dir:fdir};
+  stay.guestConfirmed=true;
+  stay.guestLocked=true;
+  stay.adminConfirmed=false;
+  stay.policyAccepted=true;
+  stay.guestConfirmedAt=new Date().toISOString();
+
+  dbSaveGuestStay(stay,function(e){
+    if(e){
+      msg.textContent='❌ Error al guardar. Intenta de nuevo.';msg.style.color='var(--re)';
+      if(btn)btn.disabled=false;stay.guestLocked=false;
+    } else {
+      msg.textContent='✅ ¡Datos enviados y confirmados!';msg.style.color='var(--gr)';
+      if(btn){btn.textContent='🔒 Datos bloqueados - Para editar solicítalo al administrador';btn.style.background='var(--s2)';btn.style.color='var(--mu)';btn.style.border='1px solid var(--bd)';btn.style.cursor='not-allowed';}
+      var inputs=document.querySelectorAll('#guest-form-panel input:not([type=hidden]),#guest-form-panel textarea,#guest-form-panel select');
+      inputs.forEach(function(inp){inp.disabled=true;inp.style.opacity='.7';});
+    }
+  });
+}
+
+
+
+
+
+function showGuestValidation(){
+  var el=document.getElementById('scr-guest-val');
+  if(el)el.style.display='flex';
+  var lerr=document.getElementById('lerr-guest');
+  if(lerr)lerr.textContent='';
+  setTimeout(function(){
+    var n=document.getElementById('val-nombre');
+    if(n)n.focus();
+  },200);
+}
+
+function doGuestValidate(){
+  var nombre=(document.getElementById('val-nombre').value||'').trim();
+  var codigoRaw=(document.getElementById('val-codigo').value||'').trim();
+  var codigo=codigoRaw.toUpperCase().replace(/\s+/g,'');
+  var err=document.getElementById('lerr-guest');
+  err.textContent='';
+  if(!nombre){err.textContent='Ingresa tu nombre completo';return;}
+  if(!codigo){err.textContent='Ingresa el código de estadía';return;}
+  if(!_db.stays||_db.stays.length===0){
+    err.textContent='Error cargando datos. Sal e ingresa de nuevo.';
+    return;
+  }
+  var stay=_db.stays.find(function(x){
+    return x.code&&x.code.toString().toUpperCase().trim()===codigo;
+  });
+  if(!stay){
+    err.textContent='Clave errónea. Verifica el código con el administrador.';
+    return;
+  }
+  if(!stay.active){
+    err.textContent='Esta estadía ya finalizó.';
+    return;
+  }
+  var nl=nombre.toLowerCase().trim();
+  var labelOk=stay.label&&stay.label.toLowerCase().indexOf(nl)>=0;
+  var guestOk=stay.guests&&stay.guests.some(function(g){
+    return g.name&&g.name.toLowerCase().indexOf(nl)>=0;
+  });
+  var firstTime=!stay.guests||stay.guests.length===0||
+    stay.guests.every(function(g){return !g.name||g.name.trim()==='';});
+  if(!labelOk&&!guestOk&&!firstTime){
+    err.textContent='Nombre no coincide. Usa el nombre exacto de la reserva.';
+    return;
+  }
+  // Reload fresh data to get current lock state
+  showLoad('Cargando tu estadía...');
+  var el=document.getElementById('scr-guest-val');
+  if(el)el.style.display='none';
+  window.fbFetch('https://casabecas-8afea-default-rtdb.firebaseio.com/casahub.json',{},function(err,freshData){
+    hideLoad();
+    if(!err&&freshData){
+      _db.stays=Array.isArray(freshData.stays)?freshData.stays:(freshData.stays?Object.values(freshData.stays):[]);
+      _db.hist=Array.isArray(freshData.hist)?freshData.hist:(freshData.hist?Object.values(freshData.hist):[]);
+    }
+    // Re-find stay with fresh data
+    var freshStay=_db.stays.find(function(x){return x.code===codigo;});
+    _guestStay=freshStay||stay;
+    window._guestNombre=nombre;
+    startApp();
+  });
+}
+
+function unlockGuestForm(stayId){
+  if(_role!=='admin'&&window._appRole!=='admin'){toast('Solo admin','err');return;}
+  var stay=_db.stays.find(function(x){return x.id===stayId;});
+  if(!stay){toast('No encontrada','err');return;}
+  stay.guestLocked=false;
+  stay.guestConfirmed=false;
+  stay.adminConfirmed=false;
+  dbSave(function(e){
+    if(!e){renderStays();toast('✅ Edición habilitada para el huésped','ok');}
+    else{toast('Error: '+(e.message||e),'err');}
+  });
+}
+
+function validarCedulaEC(valor, tipo){
+  var c=(valor||'').replace(/[\s-]/g,'');
+  if(!c)return 'Campo requerido';
+  if(!tipo)tipo='cedula';
+  // Pasaporte: acepta letras y números, mínimo 5 chars
+  if(tipo==='pasaporte'){
+    if(c.length<5)return 'Pasaporte muy corto (mínimo 5 caracteres)';
+    return true;
+  }
+  // Solo números a partir de aquí
+  if(!/^[0-9]+$/.test(c))return 'Solo números para cédula o RUC';
+  var prov=parseInt(c.substring(0,2));
+  if(prov<1||(prov>24&&prov!==30))return 'Provincia inválida (primeros 2 dígitos: 01-24 o 30)';
+  if(c.length===10){
+    // Cédula ecuatoriana - módulo 10
+    var tdig=parseInt(c[2]);
+    if(tdig<0||tdig>9)return 'Cédula inválida';
+    if(tdig<=5){
+      var coef=[2,1,2,1,2,1,2,1,2];
+      var suma=0;
+      for(var j=0;j<9;j++){
+        var val=parseInt(c[j])*coef[j];
+        if(val>=10)val-=9;
+        suma+=val;
+      }
+      var verif=suma%10===0?0:10-(suma%10);
+      if(verif!==parseInt(c[9]))return 'Cédula inválida (dígito verificador incorrecto)';
+    }
+    return true;
+  }
+  if(c.length===13){
+    // RUC ecuatoriano
+    var tdig2=parseInt(c[2]);
+    if(tdig2<0||tdig2>9)return 'RUC inválido';
+    var sufijo=c.substring(10);
+    if(tdig2<=5){
+      // Persona natural: sufijo debe ser 001
+      if(sufijo!=='001')return 'RUC persona natural debe terminar en 001';
+      // Validar los 10 primeros dígitos como cédula
+      var base=c.substring(0,10);
+      var coef2=[2,1,2,1,2,1,2,1,2];
+      var suma2=0;
+      for(var k=0;k<9;k++){
+        var val2=parseInt(base[k])*coef2[k];
+        if(val2>=10)val2-=9;
+        suma2+=val2;
+      }
+      var verif2=suma2%10===0?0:10-(suma2%10);
+      if(verif2!==parseInt(base[9]))return 'RUC inválido (dígito verificador incorrecto)';
+      return true;
+    } else if(tdig2===6){
+      // Entidad pública - módulo 11
+      var coef3=[3,2,7,6,5,4,3,2];
+      var suma3=0;
+      for(var l=0;l<8;l++)suma3+=parseInt(c[l])*coef3[l];
+      var res3=suma3%11;
+      var ver3=res3===0?0:11-res3;
+      if(ver3!==parseInt(c[8]))return 'RUC entidad pública inválido';
+      return true;
+    } else if(tdig2===9){
+      // Persona jurídica - módulo 11
+      var coef4=[4,3,2,7,6,5,4,3,2];
+      var suma4=0;
+      for(var p=0;p<9;p++)suma4+=parseInt(c[p])*coef4[p];
+      var res4=suma4%11;
+      var ver4=res4===0?0:11-res4;
+      if(ver4!==parseInt(c[9]))return 'RUC persona jurídica inválido';
+      return true;
+    }
+    return 'RUC inválido (tercer dígito no válido)';
+  }
+  return 'Debe tener 10 dígitos (cédula) o 13 dígitos (RUC)';
+}
+
+function validateCedula(input, idx){
+  var val=(input.value||'').trim();
+  var errEl=document.getElementById('gf-doc-err-'+idx);
+  if(!errEl)return;
+  if(!val){errEl.textContent='';return;}
+  var result=validarCedulaEC(val);
+  if(result===true){
+    errEl.textContent='✅ Válida';
+    errEl.style.color='var(--gr)';
+  } else {
+    errEl.textContent='❌ '+result;
+    errEl.style.color='var(--re)';
+  }
+}
+
+function confirmStay(id){
+  if(_role!=='admin'&&window._appRole!=='admin'){toast('Solo admin puede confirmar','err');return;}
+  var stay=_db.stays.find(function(x){return x.id===id;});
+  if(!stay){toast('Estadía no encontrada','err');return;}
+  stay.guestConfirmed=true;
+  stay.guestLocked=true;
+  stay.adminConfirmed=true;
+  dbSave(function(e){
+    if(!e){renderStays();toast('✅ Estadía confirmada','ok');}
+    else{toast('Error: '+(e.message||e),'err');}
+  });
+}
+
+function printStay(id){
+  var stay=_db.stays.find(function(x){return x.id===id;});
+  if(!stay)return;
+  var guests=stay.guests||[];
+  var rows=guests.map(function(g,i){
+    var fn=g.name||((g.nombres||'')+' '+(g.apellidos||'')).trim()||'—';
+    var ced=g.doc||g.cedula||'—';
+    var edad=g.edad||'—';
+    var sexo=g.sexo||'—';
+    var nac=g.nacionalidad||'—';
+    return '<tr><td>'+(i+1)+'</td><td>'+fn+'</td><td>'+ced+'</td><td>'+edad+'</td><td>'+sexo+'</td><td>'+nac+'</td><td>'+(g.obs||'')+'</td></tr>';
+  }).join('');
+  var status=stay.guestConfirmed?'✅ Confirmada':'⏳ Pendiente';
+  var mainName=guests[0]?(guests[0].name||((guests[0].nombres||'')+' '+(guests[0].apellidos||'')).trim()):'—';
+  var acceptDate=stay.guestConfirmedAt?new Date(stay.guestConfirmedAt).toLocaleString('es-EC'):'';
+  var acceptHtml=stay.policyAccepted?
+    ('<p><b>✅ Políticas aceptadas</b> electrónicamente por <b>'+mainName+'</b> el <b>'+acceptDate+'</b>.</p>'):
+    '<p style="color:#c00"><b>⚠ El huésped aún no ha aceptado las políticas.</b></p>';
+  var policyPlain=
+    '<h3>Políticas y compromisos del alojamiento</h3>'+
+    '<p><b>🔒 Protección de datos personales (LOPDP)</b><br>'+
+    'Sus datos serán tratados conforme a la Ley Orgánica de Protección de Datos Personales del Ecuador (LOPDP, Registro Oficial Suplemento 459 del 26 de mayo de 2021) y su Reglamento. Como titular tiene derecho a: acceder, rectificar, cancelar y oponerse al tratamiento de sus datos (derechos ARCO). Los datos serán usados exclusivamente para la gestión de su estadía en CasaBecas y no serán compartidos con terceros sin su consentimiento expreso, salvo obligación legal.</p>'+
+    '<p><b>🏠 Responsabilidad del huésped</b><br>'+
+    'Al confirmar su estadía, el huésped principal actúa como responsable de todos los integrantes del grupo. Se compromete a hacer uso responsable del alojamiento, respetando las normas de convivencia y las Políticas de la Casa en Airbnb.</p>'+
+    '<p><b>⚠️ Daños y perjuicios</b><br>'+
+    'En caso de daños al alojamiento, instalaciones o bienes del anfitrión, el huésped responsable se compromete a cubrir los costos de reparación o reposición. Airbnb cuenta con el programa AirCover for Hosts para estos casos. Lo anterior sin perjuicio de las acciones legales que correspondan según la legislación ecuatoriana (Código Civil, arts. 2184 y ss.).</p>'+
+    '<p><b>📜 Normas de la casa</b><br>'+
+    '• No se permite fumar dentro del alojamiento<br>'+
+    '• No se permiten bebidas alcohólicas dentro del alojamiento sin autorización previa de la administración<br>'+
+    '• No se permiten fiestas, eventos o reuniones sin autorización previa de la administración<br>'+
+    '• <b>Horario de silencio: 02:00 – 07:00</b><br>'+
+    '• El número máximo de huéspedes es el indicado en la reserva</p>'+
+    acceptHtml;
+  var signHtml='<div style="margin-top:50px;page-break-inside:avoid">'+
+    '<div style="border-top:1px solid #333;width:280px;margin-top:60px;padding-top:6px;font-size:12px">'+
+    'Firma del responsable de la estadía<br><b>'+mainName+'</b></div></div>';
+  var w=window.open('','_blank');
+  w.document.write('<html><head><title>'+stay.label+'</title>'+
+    '<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"><\/script>'+
+    '<style>body{font-family:Arial,sans-serif;padding:20px;color:#111;max-width:800px;margin:0 auto}'+
+    'h2{margin-bottom:4px}h3{margin:22px 0 6px;font-size:15px}p{color:#333;margin:2px 0 12px;font-size:12px;line-height:1.5}'+
+    'table{width:100%;border-collapse:collapse;margin-top:8px}'+
+    'th,td{border:1px solid #ccc;padding:8px;text-align:left;font-size:13px}'+
+    'th{background:#f0f0f0;font-weight:700}'+
+    '.actions{margin:18px 0}.actions button{margin-right:10px;padding:8px 16px;font-size:13px;cursor:pointer}'+
+    '@media print{.actions{display:none}}</style></head><body>'+
+    '<h2>'+stay.label+'</h2>'+
+    '<p>Check-in: <b>'+stay.checkin+'</b> · Check-out: <b>'+stay.checkout+'</b> · Estado: <b>'+status+'</b></p>'+
+    '<table><thead><tr><th>#</th><th>Nombre</th><th>Cédula/Pasaporte</th><th>Edad</th><th>Sexo</th><th>Nacionalidad</th><th>Obs.</th></tr></thead>'+
+    '<tbody>'+rows+'</tbody></table>'+
+    policyPlain+
+    signHtml+
+    '<div class="actions">'+
+      '<button onclick="window.print()">🖨 Imprimir</button>'+
+      '<button onclick="downloadPdf()">📥 Descargar PDF</button>'+
+    '</div>'+
+    '<script>'+
+    'function downloadPdf(){'+
+      'var doc=new window.jspdf.jsPDF({unit:"pt",format:"a4"});'+
+      'var margin=40,y=50,maxW=doc.internal.pageSize.getWidth()-margin*2;'+
+      'function line(t,size,bold){doc.setFontSize(size||10);doc.setFont(undefined,bold?"bold":"normal");'+
+        'var ls=doc.splitTextToSize(t,maxW);ls.forEach(function(l){if(y>780){doc.addPage();y=50;}doc.text(l,margin,y);y+=(size||10)*1.35;});}'+
+      'line('+JSON.stringify(stay.label)+',16,true);y+=4;'+
+      'line('+JSON.stringify('Check-in: '+stay.checkin+'  ·  Check-out: '+stay.checkout+'  ·  Estado: '+status)+',10);y+=8;'+
+      'line("Huéspedes:",12,true);'+
+      (guests.map(function(g,i){
+        var fn=g.name||((g.nombres||'')+' '+(g.apellidos||'')).trim()||'—';
+        var ced=g.doc||g.cedula||'—';
+        return 'line('+JSON.stringify((i+1)+'. '+fn+' · Doc: '+ced+' · Edad: '+(g.edad||'—')+' · '+(g.sexo||'—')+' · '+(g.nacionalidad||'—')+(g.obs?(' · '+g.obs):''))+',10);';
+      }).join(''))+
+      'y+=10;'+
+      'line("Políticas y compromisos del alojamiento",13,true);y+=2;'+
+      'line("LOPDP: Sus datos serán tratados conforme a la Ley Orgánica de Protección de Datos Personales del Ecuador (LOPDP, R.O. Suplemento 459, 26-may-2021). Derechos ARCO. Uso exclusivo para la gestión de la estadía, sin compartir con terceros salvo obligación legal.",9);'+
+      'line("Responsabilidad del huésped: el huésped principal responde por todo el grupo y se compromete al uso responsable del alojamiento y las Políticas de la Casa en Airbnb.",9);'+
+      'line("Daños y perjuicios: el huésped responsable cubre costos de reparación/reposición ante daños al alojamiento, sin perjuicio de acciones legales (Código Civil Ecuador, arts. 2184 y ss.).",9);'+
+      'line("Normas: no fumar; no bebidas alcohólicas sin autorización; no fiestas/eventos sin autorización; horario de silencio 02:00–07:00; máximo de huéspedes según reserva.",9);y+=6;'+
+      (stay.policyAccepted?
+        ('line('+JSON.stringify('✅ Políticas aceptadas electrónicamente por '+mainName+' el '+acceptDate+'.')+',10,true);'):
+        'line("⚠ El huésped aún no ha aceptado las políticas.",10,true);'
+      )+
+      'y+=60;if(y>760){doc.addPage();y=60;}'+
+      'doc.setDrawColor(60,60,60);doc.line(margin,y,margin+220,y);y+=14;'+
+      'line("Firma del responsable de la estadía",9);'+
+      'line('+JSON.stringify(mainName)+',10,true);'+
+      'doc.save('+JSON.stringify('estadia-'+(stay.code||stay.id)+'.pdf')+');'+
+    '}'+
+    '<\/script>'+
+    '</body></html>');
+  w.document.close();
+}
+
+
+function toggleGuestDoc(i){
+  var sel=document.getElementById('gf-tdoc-'+i);
+  var inp=document.getElementById('gf-doc-'+i);
+  if(!sel||!inp)return;
+  if(sel.value==='cedula'){inp.placeholder='1234567890';inp.maxLength=10;}
+  else{inp.placeholder='Pasaporte';inp.maxLength=20;}
+  validateGuestDoc(i);
+}
+function validateGuestDoc(i){
+  var sel=document.getElementById('gf-tdoc-'+i);
+  var inp=document.getElementById('gf-doc-'+i);
+  var errEl=document.getElementById('gf-doc-err-'+i);
+  if(!sel||!inp||!errEl)return;
+  var val=(inp.value||'').trim();
+  if(!val){errEl.textContent='';return;}
+  if(sel.value==='pasaporte'){errEl.textContent='✅ Pasaporte';errEl.style.color='var(--gr)';return;}
+  var res=validarCedulaEC(val);
+  if(res===true){errEl.textContent='✅ Válida';errEl.style.color='var(--gr)';}
+  else{errEl.textContent='❌ '+res;errEl.style.color='var(--re)';}
+}
+
+function validateBillingDoc(){
+  var docEl=document.getElementById('gf-fruc');
+  var errEl=document.getElementById('gf-fruc-err');
+  if(!docEl||!errEl)return;
+  var val=(docEl.value||'').trim();
+  if(!val){errEl.textContent='';return;}
+  var res=validarCedulaEC(val,'cedula');  // Validates both cedula(10) and RUC(13)
+  if(res===true){errEl.textContent='✅ Válido';errEl.style.color='var(--gr)';}
+  else{errEl.textContent='❌ '+res;errEl.style.color='var(--re)';}
+}
+
+function updateBillOption(idx){
+  var opt=document.getElementById('bill-opt-'+idx);
+  if(!opt)return;
+  var nameEl=document.getElementById('gf-name-'+idx);
+  var name=(nameEl&&nameEl.value.trim())||'';
+  opt.textContent=name||(idx===0?'Huésped principal':'Acompañante '+idx);
+}
+
+function fillBillFromGuest(){
+  var sel=document.getElementById('gf-bill-guest');
+  if(!sel||sel.value==='')return;
+  var idx=parseInt(sel.value);
+  var nameEl=document.getElementById('gf-name-'+idx);
+  var docEl=document.getElementById('gf-doc-'+idx);
+  var telEl=document.getElementById('gf-tel-'+idx);
+  var emailEl=document.getElementById('gf-email-'+idx);
+  if(nameEl){var fnEl=document.getElementById('gf-fnombre');if(fnEl)fnEl.value=nameEl.value;}
+  if(docEl){var frEl=document.getElementById('gf-fruc');if(frEl){frEl.value=docEl.value;validateBillingDoc();}}
+  if(telEl){var ftEl=document.getElementById('gf-ftel');if(ftEl)ftEl.value=telEl.value;}
+  if(emailEl){var feEl=document.getElementById('gf-femail');if(feEl)feEl.value=emailEl.value;}
+}
+
+function openCode(id){var s=_db.stays.find(function(x){return x.id===id;});if(s)showCodeModal(s);}
+
+function isAdmin(){return _role==='admin'||window._appRole==='admin';}
+
+function fillDetFact(){
+  var sel=document.getElementById('det-fq');
+  if(!sel||sel.value==='')return;
+  var s=_db.stays.find(function(x){return x.id===_detId;});
+  if(!s||!s.guests)return;
+  var g=s.guests[parseInt(sel.value)];
+  if(!g)return;
+  var gname=g.name||((g.nombres||'')+' '+(g.apellidos||'')).trim();
+  var gdoc=g.doc||g.cedula||'';
+  var gtel=g.tel||'';
+  var gemail=g.email||'';
+  var nEl=document.getElementById('det-fnombre');if(nEl)nEl.value=gname;
+  var rEl=document.getElementById('det-ruc');if(rEl)rEl.value=gdoc;
+  var tEl=document.getElementById('det-tel');if(tEl)tEl.value=gtel;
+  var eEl=document.getElementById('det-email');if(eEl)eEl.value=gemail;
+}
+
+// Global exports
+window.ss=ss;
+window.showLoad=showLoad;
+window.hideLoad=hideLoad;
+window.dbLoad=dbLoad;
+window.dbSave=dbSave;
+window.dbSaveGuestStay=dbSaveGuestStay;
+window.doAuthLogin=doAuthLogin;
+window.doLogout=doLogout;
+window.startApp=startApp;
+window.renderStays=renderStays;
+window.renderCard=renderCard;
+window.genCode=genCode;
+window.createStay=createStay;
+window.showCodeModal=showCodeModal;
+window.doCheckOut=doCheckOut;
+window.delStay=delStay;
+window.goStep=goStep;
+window.openReg=openReg;
+window.addGF=addGF;
+window.rmGF=rmGF;
+window.updFQ=updFQ;
+window.chkBtn=chkBtn;
+window.nextStep1=nextStep1;
+window.nextStep2=nextStep2;
+window.submitReg=submitReg;
+window.openDetail=openDetail;
+window.renderDetGuests=renderDetGuests;
+window.startDetEdit=startDetEdit;
+window.cancelDetEdit=cancelDetEdit;
+window.saveDetGuest=saveDetGuest;
+window.delDetGuest=delDetGuest;
+window.addDetGuest=addDetGuest;
+window.saveNewDetGuest=saveNewDetGuest;
+window.renderDetFact=renderDetFact;
+window.saveDetFact=saveDetFact;
+window.manGoStep=manGoStep;
+window.openManual=openManual;
+window.addManGF=addManGF;
+window.toggleManDoc=toggleManDoc;
+window.validateManCed=validateManCed;
+window.delManGF=delManGF;
+window.updManFQ=updManFQ;
+window.manNext1=manNext1;
+window.manNext2=manNext2;
+window.saveManual=saveManual;
+window.openHist=openHist;
+window.renderHist=renderHist;
+window.buildRows=buildRows;
+window.dlCSV=dlCSV;
+window.dlAll=dlAll;
+window.dlMes=dlMes;
+window.dlAnio=dlAnio;
+window.dlReserva=dlReserva;
+window.now=now;
+window.toast=toast;
+window.openOv=openOv;
+window.closeOv=closeOv;
+window.setupAll=setupAll;
+window.showGuestForm=showGuestForm;
+window.saveGuestForm=saveGuestForm;
+window.showGuestValidation=showGuestValidation;
+window.doGuestValidate=doGuestValidate;
+window.unlockGuestForm=unlockGuestForm;
+window.validarCedulaEC=validarCedulaEC;
+window.validateCedula=validateCedula;
+window.confirmStay=confirmStay;
+window.printStay=printStay;
+window.toggleGuestDoc=toggleGuestDoc;
+window.validateGuestDoc=validateGuestDoc;
+window.validateBillingDoc=validateBillingDoc;
+window.fillBillFromGuest=fillBillFromGuest;
+window.updateBillOption=updateBillOption;
+window.openCode=openCode;
+window.isAdmin=isAdmin;
+window.fillDetFact=fillDetFact;
+</script>
+
+<!-- VALIDACION HUESPED (post-login) -->
+<div id="scr-guest-val" style="display:none;position:fixed;inset:0;background:var(--bg,#0f1117);z-index:500;align-items:center;justify-content:center;padding:20px">
+  <div class="lbox" style="width:100%;max-width:420px">
+    <div class="ll">🏠</div>
+    <div class="lt"><span>Verificar estadía</span></div>
+    <div class="ls">Ingresa tu nombre completo y el código que recibiste</div>
+    <div class="lf" style="margin-bottom:8px">
+      <input type="text" id="val-nombre" placeholder="Tu nombre completo (como fue reservado)" autocomplete="name" style="width:100%" onkeydown="if(event.key===\'Enter\')document.getElementById(\'val-codigo\').focus()">
+    </div>
+    <div class="lf">
+      <input type="text" id="val-codigo" placeholder="Código (ej: AB3K7P2Q)" style="width:100%;text-transform:uppercase;letter-spacing:3px;font-size:20px;text-align:center;font-weight:700" onkeydown="if(event.key===\'Enter\')doGuestValidate()" oninput="this.value=this.value.toUpperCase()">
+    </div>
+    <button class="lbtn" onclick="doGuestValidate()">🏠 Ver mi estadía</button>
+    <div class="lerr" id="lerr-guest"></div>
+    <div style="text-align:center;margin-top:14px">
+      <span onclick="doLogout()" style="font-size:11px;color:var(--mu);cursor:pointer;text-decoration:underline">Salir</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
