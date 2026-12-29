@@ -5,7 +5,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Huéspedes · Registro v1782989604</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
@@ -144,6 +144,34 @@ main{padding:22px 18px;max-width:1000px;margin:0 auto;}
     };
   })();
   </script>
+<style id="bx-movil">
+/* === BecasApp · capa de optimización para celular y tablet === */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:break-word}
+img,video{max-width:100%}
+img{height:auto}
+pre{max-width:100%;overflow-x:auto}
+button,a,label,summary,[role=button],[onclick]{touch-action:manipulation}
+.bx-tw{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 .5rem}
+.bx-tw>table{margin:0}
+@media (max-width:640px){
+  input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select,textarea{font-size:16px!important}
+}
+
+@media (max-width:900px){
+  .btn,.btn-sm,header button{min-height:36px}
+  .qb{min-width:36px!important;min-height:36px!important}
+  header{padding-left:14px!important;padding-right:14px!important}
+  .eye{min-width:40px;min-height:40px}
+}
+@media (max-width:600px){
+  .aform,.filters{align-items:stretch!important}
+  .aform>*,.filters>*{width:100%!important;max-width:none!important;flex:1 1 auto!important;min-width:0}
+  .aform input,.aform select,.filters input,.filters select{width:100%!important}
+  .modal,.mbox,.dialog{max-width:calc(100vw - 20px)!important}
+}
+
+</style>
 </head>
 <body>
 
@@ -2439,5 +2467,24 @@ window.fillDetFact=fillDetFact;
     </div>
   </div>
 </div>
+<script id="bx-movil-js">
+/* === BecasApp · tablas anchas deslizables en pantallas pequeñas === */
+(function(){
+  function envolver(){
+    document.querySelectorAll('table').forEach(function(t){
+      if(t.closest('.bx-tw')||!t.parentElement) return;
+      var p=t.parentElement, cs=getComputedStyle(p);
+      if(/(auto|scroll)/.test(cs.overflowX)) return;
+      if(t.scrollWidth>p.clientWidth+2){var w=document.createElement('div');w.className='bx-tw';p.insertBefore(w,t);w.appendChild(t);}
+    });
+  }
+  var pend=0; function luego(){ if(pend) return; pend=setTimeout(function(){pend=0;envolver();},250); }
+  if(document.readyState!=='loading') luego(); else document.addEventListener('DOMContentLoaded',luego);
+  addEventListener('load',luego); addEventListener('resize',luego);
+  try{ new MutationObserver(luego).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+})();
+
+
+</script>
 </body>
 </html>
