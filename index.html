@@ -2246,24 +2246,17 @@ function printStay(id){
     'th,td{border:1px solid #ccc;padding:8px;text-align:left;font-size:13px}'+
     'th{background:#f0f0f0;font-weight:700}'+
     '.actions{margin:18px 0}.actions button{margin-right:10px;padding:8px 16px;font-size:13px;cursor:pointer}'+
-    '@media print{.actions{display:none}}</style></head><body>'+
+    '@media print{.actions{display:none}}'+
+    '@media screen and (max-width:600px){body{padding:12px}th,td{padding:5px 4px;font-size:11px}h2{font-size:19px}}</style></head><body>'+
     '<h2>'+stay.label+'</h2>'+
     '<p>Check-in: <b>'+stay.checkin+'</b> · Check-out: <b>'+stay.checkout+'</b> · Estado: <b>'+status+'</b></p>'+
     '<table><thead><tr><th>#</th><th>Nombre</th><th>Cédula/Pasaporte</th><th>Edad</th><th>Sexo</th><th>Nacionalidad</th><th>Obs.</th></tr></thead>'+
     '<tbody>'+rows+'</tbody></table>'+
     policyPlain+
     signHtml+
-    '<div class="actions">'+
-      '<button onclick="window.print()">🖨 Imprimir</button>'+
-      '<button onclick="downloadPdf()">📥 Descargar PDF</button>'+
-    '</div>'+
-    '<script>'+
-    // jsPDF se carga solo al pedir el PDF: así la hoja aparece al instante y "Imprimir" funciona aunque la red esté lenta
-    'function downloadPdf(){if(window.jspdf){_pdf();return;}var s=document.createElement("script");'+
-      's.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";s.onload=_pdf;'+
-      's.onerror=function(){alert("No se pudo cargar el generador de PDF. Revisa tu conexión e inténtalo de nuevo.");};'+
-      'document.head.appendChild(s);}'+
-    'function _pdf(){'+
+    '</body></html>';
+  // Código que arma el PDF (se ejecuta en esta misma página, no en una ventana aparte)
+  var pdfCode=
       'var doc=new window.jspdf.jsPDF({unit:"pt",format:"a4"});'+
       'var margin=40,y=50,maxW=doc.internal.pageSize.getWidth()-margin*2;'+
       'function line(t,size,bold){doc.setFontSize(size||10);doc.setFont(undefined,bold?"bold":"normal");'+
@@ -2290,29 +2283,79 @@ function printStay(id){
       'doc.setDrawColor(60,60,60);doc.line(margin,y,margin+220,y);y+=14;'+
       'line("Firma del responsable de la estadía",9);'+
       'line('+JSON.stringify(mainName)+',10,true);'+
-      'doc.save('+JSON.stringify('estadia-'+(stay.code||stay.id)+'.pdf')+');'+
-    '}'+
-    '<\/script>'+
-    '</body></html>';
-  abrirParaImprimir(html);
+      'return doc;';
+  mostrarHojaReserva(html, pdfCode, 'estadia-'+(stay.code||stay.id)+'.pdf', stay.label);
 }
 
-// Abre la hoja en una pestaña nueva. Si el navegador o la app no permiten ventanas nuevas
-// (iPhone/iPad como app de inicio, app de Android, bloqueador de ventanas), imprime directo
-// desde un marco oculto en la misma página.
-function abrirParaImprimir(html){
-  var w=null;
-  try{ w=window.open('','_blank'); }catch(e){ w=null; }
-  if(w && w.document){
-    try{ w.document.open(); w.document.write(html); w.document.close(); return; }catch(e){ try{ w.close(); }catch(_){} }
+// Hoja de la reserva en una ventana dentro de la misma app (sin abrir pestañas nuevas,
+// que en celulares, apps de inicio y la app BecasApp fallan). Desde aquí se imprime,
+// se descarga el PDF o se comparte (WhatsApp, correo, guardar en Archivos, imprimir…).
+var _jspdfPromesa=null;
+function cargarJsPDF(){
+  if(window.jspdf) return Promise.resolve();
+  if(_jspdfPromesa) return _jspdfPromesa;
+  _jspdfPromesa=new Promise(function(ok,mal){
+    var sc=document.createElement('script');
+    sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+    sc.onload=function(){ ok(); };
+    sc.onerror=function(){ _jspdfPromesa=null; sc.remove(); mal(new Error('sin conexión')); };
+    document.head.appendChild(sc);
+  });
+  return _jspdfPromesa;
+}
+function mostrarHojaReserva(html,pdfCode,nombre,titulo){
+  var viejo=document.getElementById('hojaReserva'); if(viejo) viejo.remove();
+  var esAppAndroid=/BecasAppAndroid/.test(navigator.userAgent);
+  var puedeCompartir=!!(navigator.share&&navigator.canShare);
+  var ov=document.createElement('div'); ov.id='hojaReserva';
+  ov.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.65);display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))';
+  var bs='border:0;border-radius:10px;padding:10px 14px;min-height:44px;font:600 14px Arial,sans-serif;cursor:pointer;';
+  ov.innerHTML='<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px">'+
+    '<button type="button" data-a="imp" style="'+bs+'background:#fff;color:#111">🖨 Imprimir</button>'+
+    '<button type="button" data-a="pdf" style="'+bs+'background:#fff;color:#111">📥 Descargar PDF</button>'+
+    (puedeCompartir?'<button type="button" data-a="com" style="'+bs+'background:#fff;color:#111">📤 Compartir</button>':'')+
+    '<span data-a="msg" style="flex:1;min-width:120px;color:#fff;font:13px Arial,sans-serif"></span>'+
+    '<button type="button" data-a="x" aria-label="Cerrar" style="'+bs+'background:#e5484d;color:#fff">✕ Cerrar</button>'+
+    '</div>';
+  var fr=document.createElement('iframe');
+  fr.title='Hoja de la reserva';
+  fr.style.cssText='flex:1;width:100%;border:0;border-radius:10px;background:#fff';
+  ov.appendChild(fr); document.body.appendChild(ov);
+  var d=fr.contentWindow.document; d.open(); d.write(html); d.close();
+  var msg=ov.querySelector('[data-a=msg]');
+  function aviso(t){ msg.textContent=t||''; }
+  cargarJsPDF().catch(function(){});   // se precarga para que el PDF salga al instante
+  function crearPdf(){ return (new Function(pdfCode))(); }
+  function conPdf(fn){
+    if(window.jspdf){ try{ fn(crearPdf()); }catch(e){ aviso('No se pudo crear el PDF: '+e.message); } return; }
+    aviso('Preparando PDF…');
+    cargarJsPDF().then(function(){ aviso(''); fn(crearPdf()); })
+      .catch(function(){ aviso('Sin conexión: no se pudo preparar el PDF. Inténtalo de nuevo.'); });
   }
-  var viejo=document.getElementById('printFrame'); if(viejo) viejo.remove();
-  var f=document.createElement('iframe');
-  f.id='printFrame'; f.setAttribute('aria-hidden','true');
-  f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
-  document.body.appendChild(f);
-  var d=f.contentWindow.document; d.open(); d.write(html); d.close();
-  setTimeout(function(){ try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){ alert('Tu navegador no permite imprimir desde aquí. Abre la app en Safari o Chrome e inténtalo de nuevo.'); } },400);
+  ov.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    var a=b.getAttribute('data-a');
+    if(a==='x'){ ov.remove(); return; }
+    if(a==='imp'){
+      if(esAppAndroid && !(window.BecasAndroid&&BecasAndroid.imprimir)){
+        aviso('En la app de Android: toca 📤 Compartir o 📥 Descargar PDF y luego imprímelo desde el PDF.');
+        return;
+      }
+      if(esAppAndroid){ try{ BecasAndroid.imprimir(); }catch(_){ } return; }
+      try{ fr.contentWindow.focus(); fr.contentWindow.print(); }
+      catch(err){ aviso('Este navegador no permite imprimir aquí: usa 📥 Descargar PDF.'); }
+      return;
+    }
+    if(a==='pdf'){ conPdf(function(doc){ doc.save(nombre); aviso('PDF listo: '+nombre); }); return; }
+    if(a==='com'){
+      conPdf(function(doc){
+        var f=new File([doc.output('blob')],nombre,{type:'application/pdf'});
+        if(navigator.canShare({files:[f]})){
+          navigator.share({files:[f],title:titulo||nombre}).catch(function(err){ if(err&&err.name!=='AbortError') { doc.save(nombre); } });
+        } else { doc.save(nombre); }
+      });
+    }
+  });
 }
 
 
